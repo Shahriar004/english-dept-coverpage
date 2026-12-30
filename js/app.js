@@ -1,11 +1,19 @@
-/* =========================================
+/* ==========================================
    BAUST ENGLISH COVER PAGE GENERATOR
-   MAIN APPLICATION
-========================================= */
+   MAIN APPLICATION CONTROLLER
+   Version: 14
+   Group Presentation Support
+========================================== */
+
+
+/* ==========================================
+   01. APPLICATION CONFIGURATION
+========================================== */
 
 const KEY = 'baust-english-cover-v4';
 
 const LAST = 4;
+
 
 const VALID_THEMES = [
   'bw',
@@ -15,14 +23,25 @@ const VALID_THEMES = [
   'charcoal'
 ];
 
-const VALID_LANGUAGES = ['en', 'bn'];
 
-const VALID_TEMPLATES = [1, 2, 3, 4, 5];
+const VALID_LANGUAGES = [
+  'en',
+  'bn'
+];
 
 
-/* =========================================
-   DEFAULT APPLICATION STATE
-========================================= */
+const VALID_TEMPLATES = [
+  1,
+  2,
+  3,
+  4,
+  5
+];
+
+
+/* ==========================================
+   02. DEFAULT APPLICATION STATE
+========================================== */
 
 const defaults = () => ({
 
@@ -60,9 +79,13 @@ const defaults = () => ({
 
   },
 
-  teachers: [LISTS.teachers.blank()],
+  teachers: [
+    LISTS.teachers.blank()
+  ],
 
-  students: [LISTS.students.blank()]
+  students: [
+    LISTS.students.blank()
+  ]
 
 });
 
@@ -70,31 +93,94 @@ const defaults = () => ({
 let state = defaults();
 
 
-/* =========================================
-   MAIN APPLICATION CONTROLLER
-========================================= */
+/* ==========================================
+   03. MAIN APPLICATION CONTROLLER
+========================================== */
 
 const App = {
 
 
-  /* =======================================
+  /* ========================================
+     PRESENTATION TYPE DETECTION
+  ======================================== */
+
+  isPresentation() {
+
+    return String(state.doc.type || '')
+
+      .trim()
+
+      .toLowerCase() === 'presentation report';
+
+  },
+
+
+  /* ========================================
+     NORMALIZE SAVED LIST INFORMATION
+  ======================================== */
+
+  normalizeList(k) {
+
+    const config = LISTS[k];
+
+    if (!config) return;
+
+
+    if (
+      !Array.isArray(state[k]) ||
+      !state[k].length
+    ) {
+
+      state[k] = [config.blank()];
+
+      return;
+
+    }
+
+
+    state[k] = state[k].map(item => ({
+
+      ...config.blank(),
+
+      ...(
+        item &&
+        typeof item === 'object'
+          ? item
+          : {}
+      )
+
+    }));
+
+  },
+
+
+  /* ========================================
      SAVE APPLICATION STATE
-  ======================================= */
+  ======================================== */
 
   save() {
 
     try {
 
       localStorage.setItem(
+
         KEY,
+
         JSON.stringify(state)
+
       );
 
     } catch (e) {
 
-      console.warn('Unable to save application state.', e);
+      console.warn(
+        'Unable to save application state.',
+        e
+      );
 
     }
+
+
+    // Update live cover page preview
 
     if (document.getElementById('page')) {
 
@@ -105,19 +191,23 @@ const App = {
   },
 
 
-  /* =======================================
+  /* ========================================
      LOAD SAVED APPLICATION STATE
-  ======================================= */
+  ======================================== */
 
   load() {
 
     const initial = defaults();
 
+
     try {
 
       const saved = JSON.parse(
+
         localStorage.getItem(KEY)
+
       );
+
 
       if (saved && saved.doc) {
 
@@ -157,14 +247,16 @@ const App = {
 
     // Validate cover page language
 
-    if (!VALID_LANGUAGES.includes(state.coverLang)) {
+    if (
+      !VALID_LANGUAGES.includes(state.coverLang)
+    ) {
 
       state.coverLang = 'en';
 
     }
 
 
-    // Validate saved color theme
+    // Validate color theme
 
     if (!VALID_THEMES.includes(state.theme)) {
 
@@ -173,77 +265,81 @@ const App = {
     }
 
 
-    // Validate saved template
+    // Validate academic template
 
     state.template = Number(state.template);
 
-    if (!VALID_TEMPLATES.includes(state.template)) {
+
+    if (
+      !VALID_TEMPLATES.includes(state.template)
+    ) {
 
       state.template = 1;
 
     }
 
 
-    // Validate teachers
+    // Restore teacher and student information
 
-    if (
-      !Array.isArray(state.teachers) ||
-      !state.teachers.length
-    ) {
+    this.normalizeList('teachers');
 
-      state.teachers = [LISTS.teachers.blank()];
-
-    }
-
-
-    // Validate students
-
-    if (
-      !Array.isArray(state.students) ||
-      !state.students.length
-    ) {
-
-      state.students = [LISTS.students.blank()];
-
-    }
+    this.normalizeList('students');
 
 
     // Validate navigation steps
 
     state.step = Math.max(
+
       1,
+
       Math.min(
+
         LAST,
+
         Math.trunc(Number(state.step)) || 1
+
       )
+
     );
 
+
     state.maxStep = Math.max(
+
       state.step,
+
       Math.min(
+
         LAST,
+
         Math.trunc(Number(state.maxStep)) || 1
+
       )
+
     );
 
   },
 
 
-  /* =======================================
+  /* ========================================
      TOAST NOTIFICATION
-  ======================================= */
+  ======================================== */
 
   toast(t) {
 
-    const el = document.getElementById('toast');
+    const el =
+      document.getElementById('toast');
+
 
     if (!el) return;
+
 
     el.textContent = t;
 
     el.classList.add('show');
 
+
     clearTimeout(this._t);
+
 
     this._t = setTimeout(() => {
 
@@ -254,21 +350,25 @@ const App = {
   },
 
 
-  /* =======================================
+  /* ========================================
      NAVIGATION LABELS
-  ======================================= */
+  ======================================== */
 
   labels() {
 
     const nextBtn =
       document.getElementById('nextBtn');
 
+
     if (!nextBtn) return;
+
 
     nextBtn.textContent = T(
 
       state.step === LAST - 1
+
         ? 'Design'
+
         : 'Next'
 
     );
@@ -276,17 +376,19 @@ const App = {
   },
 
 
-  /* =======================================
+  /* ========================================
      SYNCHRONIZE DESIGN SELECTORS
-  ======================================= */
+  ======================================== */
 
   syncDesign() {
 
     const tplSel =
       document.getElementById('tplSel');
 
+
     const themeSel =
       document.getElementById('themeSel');
+
 
     const coverLangSel =
       document.getElementById('coverLangSel');
@@ -298,11 +400,13 @@ const App = {
 
     }
 
+
     if (themeSel) {
 
       themeSel.value = state.theme;
 
     }
+
 
     if (coverLangSel) {
 
@@ -313,13 +417,14 @@ const App = {
   },
 
 
-  /* =======================================
+  /* ========================================
      TEMPLATE SELECTION
-  ======================================= */
+  ======================================== */
 
   setTemplate(value) {
 
     const template = Number(value);
+
 
     if (!VALID_TEMPLATES.includes(template)) {
 
@@ -327,7 +432,9 @@ const App = {
 
     }
 
+
     state.template = template;
+
 
     this.syncDesign();
 
@@ -336,18 +443,18 @@ const App = {
   },
 
 
-  /* =======================================
+  /* ========================================
      COLOR THEME SELECTION
-  ======================================= */
+  ======================================== */
 
   setTheme(value) {
 
     const theme = String(value || 'bw')
+
       .trim()
+
       .toLowerCase();
 
-
-    // Validate selected theme
 
     if (!VALID_THEMES.includes(theme)) {
 
@@ -356,43 +463,53 @@ const App = {
     }
 
 
-    // Update application state
-
     state.theme = theme;
 
 
-    // Synchronize selected theme
-
     this.syncDesign();
-
-
-    // Save and render the updated preview
 
     this.save();
 
   },
 
 
-  /* =======================================
+  /* ========================================
      SHOW SELECTED FORM STEP
-  ======================================= */
+  ======================================== */
 
   show(n) {
 
     n = Math.max(
+
       1,
-      Math.min(LAST, Math.trunc(Number(n)) || 1)
+
+      Math.min(
+
+        LAST,
+
+        Math.trunc(Number(n)) || 1
+
+      )
+
     );
+
 
     state.step = n;
 
+
     state.maxStep = Math.max(
+
       state.maxStep,
+
       n
+
     );
 
 
+    // Display selected form section
+
     document.querySelectorAll('.step')
+
       .forEach(s => {
 
         s.hidden = +s.dataset.step !== n;
@@ -400,26 +517,37 @@ const App = {
       });
 
 
+    // Update navigation indicators
+
     document.querySelectorAll('#steps li')
+
       .forEach((li, i) => {
 
+
         li.classList.toggle(
+
           'active',
+
           i + 1 === n
+
         );
+
 
         li.classList.toggle(
 
           'done',
 
           i + 1 !== n &&
+
           i + 1 <= state.maxStep
 
         );
 
+
         if (li.firstElementChild) {
 
           li.firstElementChild.disabled =
+
             i + 1 > state.maxStep;
 
         }
@@ -427,32 +555,44 @@ const App = {
       });
 
 
+    // Calculate progress percentage
+
     const pct = n === LAST
 
       ? 100
 
       : Math.round(
+
           (n - 1) * 100 / (LAST - 1)
+
         );
 
 
     document.getElementById('pct')
+
       .textContent = pct + '%';
 
 
     document.getElementById('barFill')
+
       .style.width = pct + '%';
 
 
     document.getElementById('backBtn')
+
       .style.visibility =
+
         n === 1 ? 'hidden' : 'visible';
 
 
     document.getElementById('nextBtn')
+
       .style.visibility =
+
         n === LAST ? 'hidden' : 'visible';
 
+
+    // Update navigation and design
 
     this.labels();
 
@@ -461,12 +601,19 @@ const App = {
     this.save();
 
 
+    // Scroll to form section
+
     if (this._ready) {
 
       document.getElementById('create')
+
         .scrollIntoView({
 
-          behavior: 'smooth',
+          behavior: window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+          ).matches
+            ? 'auto'
+            : 'smooth',
 
           block: 'start'
 
@@ -477,47 +624,68 @@ const App = {
   },
 
 
-  /* =======================================
-     STEP VALIDATION
-  ======================================= */
+  /* ========================================
+     STEP NAVIGATION VALIDATION
+  ======================================== */
 
   go(n) {
 
     n = Math.max(
+
       1,
-      Math.min(LAST, Math.trunc(Number(n)) || 1)
+
+      Math.min(
+
+        LAST,
+
+        Math.trunc(Number(n)) || 1
+
+      )
+
     );
+
 
     const root =
       document.getElementById('stepBox');
 
 
-    for (let s = state.step; s < n; s++) {
+    // Validate all preceding steps before
+    // moving forward
 
-      if (!Validation.check(s, state, root)) {
+    if (n > state.step) {
 
-        this.show(s);
+      for (let s = 1; s < n; s++) {
 
-        this.toast(
 
-          T('Please fix the highlighted fields.')
+        if (!Validation.check(s, state, root)) {
 
-        );
+          this.show(s);
 
-        return;
+
+          this.toast(
+
+            T('Please fix the highlighted fields.')
+
+          );
+
+
+          return;
+
+        }
 
       }
 
     }
+
 
     this.show(n);
 
   },
 
 
-  /* =======================================
+  /* ========================================
      DOWNLOAD VALIDATION
-  ======================================= */
+  ======================================== */
 
   guard() {
 
@@ -525,13 +693,26 @@ const App = {
       document.getElementById('stepBox');
 
 
+    // Validate all information before download
+
     for (let s = 1; s < LAST; s++) {
+
 
       if (!Validation.check(s, state, root)) {
 
         this.show(s);
 
-        Validation.check(s, state, root);
+
+        Validation.check(
+
+          s,
+
+          state,
+
+          root
+
+        );
+
 
         this.toast(
 
@@ -541,32 +722,69 @@ const App = {
 
         );
 
+
         return false;
 
       }
 
     }
 
+
     return true;
 
   },
 
 
-  /* =======================================
+  /* ========================================
      DOWNLOAD CONTROLLER
-  ======================================= */
+  ======================================== */
 
   async run(fn, label) {
 
+
+    // Prevent duplicate download requests
+
+    if (this._downloading) return;
+
+
+    // Validate current document
+
     if (!this.guard()) return;
+
+
+    this._downloading = true;
+
+
+    const buttons = [
+
+      document.getElementById('dlPdf'),
+
+      document.getElementById('dlPng'),
+
+      document.getElementById('dlDocx')
+
+    ].filter(Boolean);
+
+
+    buttons.forEach(button => {
+
+      button.disabled = true;
+
+    });
+
 
     try {
 
-      // Ensure the latest design is rendered
+
+      // Ensure latest cover page is rendered
 
       this.save();
 
+
+      // Generate selected download
+
       await fn();
+
 
       this.toast(
 
@@ -574,27 +792,61 @@ const App = {
 
       );
 
-      Counter.download();
+
+      // Update download counter separately
+
+      try {
+
+        await Counter.download();
+
+      } catch (counterError) {
+
+        console.warn(
+
+          'Unable to update download counter.',
+
+          counterError
+
+        );
+
+      }
+
 
     } catch (e) {
 
+
       console.error(e);
+
 
       this.toast(
 
         label + ': ' +
+
         (e.message || String(e))
 
       );
+
+
+    } finally {
+
+
+      this._downloading = false;
+
+
+      buttons.forEach(button => {
+
+        button.disabled = false;
+
+      });
 
     }
 
   },
 
 
-  /* =======================================
+  /* ========================================
      WEBSITE INTERFACE LANGUAGE
-  ======================================= */
+  ======================================== */
 
   setLang(l) {
 
@@ -604,11 +856,18 @@ const App = {
 
     }
 
+
     state.lang = l;
+
 
     applyLang();
 
+
+    // Restore translated form labels
+    // and presentation-specific fields
+
     Form.fill();
+
 
     this.labels();
 
@@ -619,9 +878,9 @@ const App = {
   },
 
 
-  /* =======================================
+  /* ========================================
      INDEPENDENT COVER PAGE LANGUAGE
-  ======================================= */
+  ======================================== */
 
   setCoverLang(l) {
 
@@ -631,7 +890,9 @@ const App = {
 
     }
 
+
     state.coverLang = l;
+
 
     this.syncDesign();
 
@@ -640,11 +901,14 @@ const App = {
   },
 
 
-  /* =======================================
-     SAMPLE ACADEMIC INFORMATION
-  ======================================= */
+  /* ========================================
+     STANDARD SAMPLE INFORMATION
+  ======================================== */
 
-  sample() {
+  standardSample() {
+
+    const bn = state.coverLang === 'bn';
+
 
     Object.assign(state.doc, {
 
@@ -654,23 +918,17 @@ const App = {
 
       code: 'ENG2202',
 
-      courseTitle:
+      courseTitle: bn
 
-        state.coverLang === 'bn'
+        ? 'ইংরেজি ভাষার পরিচিতি'
 
-          ? 'ইংরেজি ভাষার পরিচিতি'
+        : 'Introduction to English',
 
-          : 'Introduction to English',
+      title: bn
 
+        ? 'নমুনা অ্যাসাইনমেন্টের শিরোনাম'
 
-      title:
-
-        state.coverLang === 'bn'
-
-          ? 'নমুনা অ্যাসাইনমেন্টের শিরোনাম'
-
-          : 'Sample assignment title',
-
+        : 'Sample assignment title',
 
       expNo: '01',
 
@@ -685,13 +943,11 @@ const App = {
 
     state.teachers = [{
 
-      name:
+      name: bn
 
-        state.coverLang === 'bn'
+        ? 'মোঃ নমুনা শিক্ষক'
 
-          ? 'মোঃ নমুনা শিক্ষক'
-
-          : 'Md. Sample Teacher',
+        : 'Md. Sample Teacher',
 
       desig: 'Assistant Professor'
 
@@ -700,13 +956,11 @@ const App = {
 
     state.students = [{
 
-      name:
+      name: bn
 
-        state.coverLang === 'bn'
+        ? 'নমুনা শিক্ষার্থীর নাম'
 
-          ? 'নমুনা শিক্ষার্থীর নাম'
-
-          : 'Sample Student Name',
+        : 'Sample Student Name',
 
       id: '0000000000000000',
 
@@ -718,12 +972,157 @@ const App = {
 
     }];
 
+  },
+
+
+  /* ========================================
+     GROUP PRESENTATION SAMPLE INFORMATION
+  ======================================== */
+
+  presentationSample() {
+
+    const bn = state.coverLang === 'bn';
+
+
+    Object.assign(state.doc, {
+
+      type: 'Presentation Report',
+
+      otherType: '',
+
+      code: 'ENG2202',
+
+      courseTitle: bn
+
+        ? 'ইংরেজি ভাষা ও সাহিত্য'
+
+        : 'English Language and Literature',
+
+      title: bn
+
+        ? 'ইংরেজি সাহিত্যের পরিচিতি'
+
+        : 'Introduction to English Literature',
+
+      expNo: '01',
+
+      expDate: isoToday(),
+
+      subDate: isoToday(),
+
+      desc: ''
+
+    });
+
+
+    // Sample teacher
+
+    state.teachers = [{
+
+      name: bn
+
+        ? 'মোঃ নমুনা শিক্ষক'
+
+        : 'Md. Sample Teacher',
+
+      desig: 'Assistant Professor'
+
+    }];
+
+
+    // Four sample presentation members
+
+    state.students = [
+
+      {
+
+        ...LISTS.students.blank(),
+
+        name: bn
+
+          ? 'নমুনা শিক্ষার্থী ১'
+
+          : 'Sample Student 01',
+
+        id: '2508101'
+
+      },
+
+      {
+
+        ...LISTS.students.blank(),
+
+        name: bn
+
+          ? 'নমুনা শিক্ষার্থী ২'
+
+          : 'Sample Student 02',
+
+        id: '2508102'
+
+      },
+
+      {
+
+        ...LISTS.students.blank(),
+
+        name: bn
+
+          ? 'নমুনা শিক্ষার্থী ৩'
+
+          : 'Sample Student 03',
+
+        id: '2508103'
+
+      },
+
+      {
+
+        ...LISTS.students.blank(),
+
+        name: bn
+
+          ? 'নমুনা শিক্ষার্থী ৪'
+
+          : 'Sample Student 04',
+
+        id: '2508104'
+
+      }
+
+    ];
+
+  },
+
+
+  /* ========================================
+     FILL SAMPLE CONTROLLER
+  ======================================== */
+
+  sample() {
+
+
+    // Automatically select sample type
+
+    if (this.isPresentation()) {
+
+      this.presentationSample();
+
+    } else {
+
+      this.standardSample();
+
+    }
+
+
+    // Refresh form and preview
 
     Form.fill();
 
     this.syncDesign();
 
     this.save();
+
 
     this.toast(
 
@@ -734,9 +1133,9 @@ const App = {
   },
 
 
-  /* =======================================
+  /* ========================================
      RESET APPLICATION FORM
-  ======================================= */
+  ======================================== */
 
   reset() {
 
@@ -773,9 +1172,18 @@ const App = {
 
     applyLang();
 
+
+    Validation.clear(
+
+      document.getElementById('stepBox')
+
+    );
+
+
     this.syncDesign();
 
     this.show(1);
+
 
     this.toast(
 
@@ -786,15 +1194,24 @@ const App = {
   },
 
 
-  /* =======================================
+  /* ========================================
      INITIALIZE APPLICATION
-  ======================================= */
+  ======================================== */
 
   init() {
 
+
+    // Load previously saved information
+
     this.load();
 
+
+    // Initialize form management
+
     Form.init();
+
+
+    // Apply website language
 
     applyLang();
 
@@ -803,7 +1220,9 @@ const App = {
       document.getElementById(id);
 
 
-    /* Navigation buttons */
+    /* ======================================
+       NAVIGATION BUTTONS
+    ====================================== */
 
     $('nextBtn').onclick = () => {
 
@@ -819,14 +1238,19 @@ const App = {
     };
 
 
-    /* Step navigation */
+    /* ======================================
+       STEP NAVIGATION
+    ====================================== */
 
     document.querySelectorAll('#steps button')
+
       .forEach(b => {
+
 
         b.onclick = () => {
 
           const n = +b.dataset.step;
+
 
           if (n > state.step) {
 
@@ -843,12 +1267,16 @@ const App = {
       });
 
 
-    /* Synchronize saved design settings */
+    /* ======================================
+       SYNCHRONIZE DESIGN SETTINGS
+    ====================================== */
 
     this.syncDesign();
 
 
-    /* Template selection */
+    /* ======================================
+       TEMPLATE SELECTION
+    ====================================== */
 
     $('tplSel').onchange = e => {
 
@@ -857,7 +1285,9 @@ const App = {
     };
 
 
-    /* Color theme selection */
+    /* ======================================
+       COLOR THEME SELECTION
+    ====================================== */
 
     $('themeSel').onchange = e => {
 
@@ -866,7 +1296,9 @@ const App = {
     };
 
 
-    /* Cover page language selection */
+    /* ======================================
+       COVER PAGE LANGUAGE
+    ====================================== */
 
     $('coverLangSel').onchange = e => {
 
@@ -875,7 +1307,9 @@ const App = {
     };
 
 
-    /* PDF download */
+    /* ======================================
+       PDF DOWNLOAD
+    ====================================== */
 
     $('dlPdf').onclick = () => {
 
@@ -890,7 +1324,9 @@ const App = {
     };
 
 
-    /* PNG download */
+    /* ======================================
+       PNG DOWNLOAD
+    ====================================== */
 
     $('dlPng').onclick = () => {
 
@@ -905,7 +1341,9 @@ const App = {
     };
 
 
-    /* Microsoft Word download */
+    /* ======================================
+       MICROSOFT WORD DOWNLOAD
+    ====================================== */
 
     $('dlDocx').onclick = () => {
 
@@ -920,7 +1358,9 @@ const App = {
     };
 
 
-    /* Sample data */
+    /* ======================================
+       SAMPLE INFORMATION
+    ====================================== */
 
     $('sampleBtn').onclick = () => {
 
@@ -929,10 +1369,14 @@ const App = {
     };
 
 
-    /* Website language switcher */
+    /* ======================================
+       WEBSITE LANGUAGE SWITCHER
+    ====================================== */
 
     document.querySelectorAll('#langSw button')
+
       .forEach(b => {
+
 
         b.onclick = () => {
 
@@ -943,7 +1387,9 @@ const App = {
       });
 
 
-    /* Reset form */
+    /* ======================================
+       RESET FORM
+    ====================================== */
 
     $('resetBtn').onclick = () => {
 
@@ -952,7 +1398,9 @@ const App = {
     };
 
 
-    /* Help dialog */
+    /* ======================================
+       HELP DIALOG
+    ====================================== */
 
     const dlg = $('helpDlg');
 
@@ -960,9 +1408,12 @@ const App = {
 
 
     document.querySelectorAll('[data-help]')
+
       .forEach(b => {
 
+
         b.onclick = () => {
+
 
           if (dlg && !dlg.open) {
 
@@ -977,6 +1428,7 @@ const App = {
 
     $('helpClose').onclick = () => {
 
+
       if (dlg && dlg.open) {
 
         dlg.close();
@@ -986,7 +1438,9 @@ const App = {
     };
 
 
-    /* Developer credits */
+    /* ======================================
+       DEVELOPER CREDITS
+    ====================================== */
 
     $('credits').innerHTML =
 
@@ -1011,13 +1465,18 @@ const App = {
         .join('');
 
 
-    /* Current year */
+    /* ======================================
+       CURRENT YEAR
+    ====================================== */
 
     $('year').textContent =
+
       new Date().getFullYear();
 
 
-    /* Department social link */
+    /* ======================================
+       DEPARTMENT SOCIAL LINK
+    ====================================== */
 
     const soc = $('social');
 
@@ -1030,7 +1489,9 @@ const App = {
 
       soc.onclick = e => {
 
+
         e.preventDefault();
+
 
         this.toast(
 
@@ -1045,7 +1506,9 @@ const App = {
     }
 
 
-    /* Update preview after page loading */
+    /* ======================================
+       RESPONSIVE LIVE PREVIEW
+    ====================================== */
 
     window.addEventListener('load', () => {
 
@@ -1054,7 +1517,9 @@ const App = {
     });
 
 
-    /* Restore saved application step */
+    /* ======================================
+       RESTORE SAVED APPLICATION STEP
+    ====================================== */
 
     this.show(
 
@@ -1072,7 +1537,9 @@ const App = {
     this._ready = true;
 
 
-    /* Initialize visitor counter */
+    /* ======================================
+       INITIALIZE VISITOR COUNTER
+    ====================================== */
 
     Counter.init();
 
@@ -1081,15 +1548,23 @@ const App = {
 };
 
 
-/* =========================================
-   START APPLICATION
-========================================= */
+/* ==========================================
+   04. START APPLICATION
+========================================== */
 
 document.addEventListener(
+
   'DOMContentLoaded',
+
   () => {
 
     App.init();
 
   }
+
 );
+
+
+/* ==========================================
+   END OF MAIN APPLICATION CONTROLLER
+========================================== */
