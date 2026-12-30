@@ -1,8 +1,15 @@
+/* ==========================================
+   BAUST ENGLISH COVER PAGE GENERATOR
+   DOWNLOAD MANAGEMENT SYSTEM
+   Version: 14
+   Group Presentation Support
+========================================== */
+
 const Download = {
 
-  // ==========================================
-  // FILE NAME
-  // ==========================================
+  /* ========================================
+     01. FILE NAME
+  ======================================== */
 
   fname(ext) {
 
@@ -24,9 +31,22 @@ const Download = {
   },
 
 
-  // ==========================================
-  // WAIT FOR FONTS
-  // ==========================================
+  /* ========================================
+     02. PRESENTATION TYPE DETECTION
+  ======================================== */
+
+  isPresentation(s = state) {
+
+    return String(s.doc.type || '')
+      .trim()
+      .toLowerCase() === 'presentation report';
+
+  },
+
+
+  /* ========================================
+     03. WAIT FOR FONTS
+  ======================================== */
 
   async waitFonts() {
 
@@ -35,6 +55,7 @@ const Download = {
     try {
 
       await Promise.all([
+
         document.fonts.load(
           '400 20px "Noto Serif Bengali"'
         ),
@@ -42,22 +63,26 @@ const Download = {
         document.fonts.load(
           '700 20px "Noto Serif Bengali"'
         )
+
       ]);
 
       await document.fonts.ready;
 
     } catch (e) {
 
-      console.warn('Font loading warning:', e);
+      console.warn(
+        'Font loading warning:',
+        e
+      );
 
     }
 
   },
 
 
-  // ==========================================
-  // CAPTURE COVER PAGE
-  // ==========================================
+  /* ========================================
+     04. CAPTURE COVER PAGE
+  ======================================== */
 
   async capture() {
 
@@ -69,17 +94,24 @@ const Download = {
 
     }
 
-    const page = document.getElementById('page');
+    const page =
+      document.getElementById('page');
 
     if (!page) {
 
-      throw new Error('Cover page was not found.');
+      throw new Error(
+        'Cover page was not found.'
+      );
 
     }
 
     await this.waitFonts();
 
-    const host = document.createElement('div');
+
+    // Create temporary capture container
+
+    const host =
+      document.createElement('div');
 
     host.style.cssText = `
       position: fixed;
@@ -91,6 +123,9 @@ const Download = {
       pointer-events: none;
     `;
 
+
+    // Preserve current cover page design
+
     const clone = page.cloneNode(true);
 
     clone.style.transform = 'none';
@@ -100,47 +135,67 @@ const Download = {
 
     clone.setAttribute(
       'lang',
-      state.coverLang === 'bn' ? 'bn' : 'en'
+      state.coverLang === 'bn'
+        ? 'bn'
+        : 'en'
     );
 
     host.append(clone);
 
     document.body.append(host);
 
+
     try {
 
+      // Wait for all images
+
       await Promise.all(
-        Array.from(clone.querySelectorAll('img'))
-          .map(img => {
 
-            if (typeof img.decode === 'function') {
-              return img.decode().catch(() => {});
-            }
+        Array.from(
+          clone.querySelectorAll('img')
+        ).map(img => {
 
-            return Promise.resolve();
+          if (
+            typeof img.decode === 'function'
+          ) {
 
-          })
+            return img.decode()
+              .catch(() => {});
+
+          }
+
+          return Promise.resolve();
+
+        })
+
       );
+
 
       await this.waitFonts();
 
-      return await window.html2canvas(clone, {
 
-        scale: 3.125,
+      // High-resolution A4 capture
 
-        backgroundColor: '#ffffff',
+      return await window.html2canvas(
+        clone,
+        {
 
-        useCORS: true,
+          scale: 3.125,
 
-        allowTaint: false,
+          backgroundColor: '#ffffff',
 
-        logging: false,
+          useCORS: true,
 
-        width: 794,
+          allowTaint: false,
 
-        height: 1123
+          logging: false,
 
-      });
+          width: 794,
+
+          height: 1123
+
+        }
+      );
 
     } finally {
 
@@ -151,21 +206,25 @@ const Download = {
   },
 
 
-  // ==========================================
-  // SAVE FILE
-  // ==========================================
+  /* ========================================
+     05. SAVE GENERATED FILE
+  ======================================== */
 
   save(blob, name) {
 
     if (!blob) {
 
-      throw new Error('Unable to generate file.');
+      throw new Error(
+        'Unable to generate file.'
+      );
 
     }
 
-    const url = URL.createObjectURL(blob);
+    const url =
+      URL.createObjectURL(blob);
 
-    const a = document.createElement('a');
+    const a =
+      document.createElement('a');
 
     a.href = url;
 
@@ -186,42 +245,49 @@ const Download = {
   },
 
 
-  // ==========================================
-  // PNG DOWNLOAD
-  // ==========================================
+  /* ========================================
+     06. PNG DOWNLOAD
+  ======================================== */
 
   async png() {
 
-    const canvas = await this.capture();
+    const canvas =
+      await this.capture();
 
-    const blob = await new Promise((resolve, reject) => {
+    const blob =
+      await new Promise((resolve, reject) => {
 
-      canvas.toBlob(b => {
+        canvas.toBlob(b => {
 
-        if (b) {
+          if (b) {
 
-          resolve(b);
+            resolve(b);
 
-        } else {
+          } else {
 
-          reject(
-            new Error('PNG generation failed.')
-          );
+            reject(
+              new Error(
+                'PNG generation failed.'
+              )
+            );
 
-        }
+          }
 
-      }, 'image/png');
+        }, 'image/png');
 
-    });
+      });
 
-    this.save(blob, this.fname('png'));
+    this.save(
+      blob,
+      this.fname('png')
+    );
 
   },
 
 
-  // ==========================================
-  // PDF DOWNLOAD
-  // ==========================================
+  /* ========================================
+     07. PDF DOWNLOAD
+  ======================================== */
 
   async pdf() {
 
@@ -233,7 +299,8 @@ const Download = {
 
     }
 
-    const canvas = await this.capture();
+    const canvas =
+      await this.capture();
 
     const { jsPDF } = window.jspdf;
 
@@ -248,6 +315,7 @@ const Download = {
       compress: true
 
     });
+
 
     pdf.addImage(
 
@@ -269,14 +337,17 @@ const Download = {
 
     );
 
-    pdf.save(this.fname('pdf'));
+
+    pdf.save(
+      this.fname('pdf')
+    );
 
   },
 
 
-  // ==========================================
-  // LOAD IMAGE FOR WORD
-  // ==========================================
+  /* ========================================
+     08. LOAD IMAGE FOR WORD
+  ======================================== */
 
   async img(src, h) {
 
@@ -284,33 +355,46 @@ const Download = {
 
     try {
 
-      const response = await fetch(src);
+      const response =
+        await fetch(src);
 
       if (!response.ok) return null;
 
-      const buf = await response.arrayBuffer();
+      const buf =
+        await response.arrayBuffer();
 
       url = URL.createObjectURL(
 
-        new Blob([buf], {
-          type: 'image/png'
-        })
+        new Blob(
+          [buf],
+          { type: 'image/png' }
+        )
 
       );
 
-      const dim = await new Promise(resolve => {
 
-        const image = new Image();
+      const dim =
+        await new Promise(resolve => {
 
-        image.onload = () => resolve(image);
+          const image = new Image();
 
-        image.onerror = () => resolve(null);
+          image.onload =
+            () => resolve(image);
 
-        image.src = url;
+          image.onerror =
+            () => resolve(null);
 
-      });
+          image.src = url;
 
-      if (!dim || !dim.height) return null;
+        });
+
+
+      if (!dim || !dim.height) {
+
+        return null;
+
+      }
+
 
       return {
 
@@ -330,16 +414,20 @@ const Download = {
 
     } finally {
 
-      if (url) URL.revokeObjectURL(url);
+      if (url) {
+
+        URL.revokeObjectURL(url);
+
+      }
 
     }
 
   },
 
 
-  // ==========================================
-  // WORD DOWNLOAD
-  // ==========================================
+  /* ========================================
+     09. MICROSOFT WORD DOWNLOAD
+  ======================================== */
 
   async docx() {
 
@@ -351,6 +439,7 @@ const Download = {
 
     }
 
+
     const D = window.docx;
 
     const A = D.AlignmentType;
@@ -361,22 +450,31 @@ const Download = {
 
     const bn = s.coverLang === 'bn';
 
+    const presentation =
+      this.isPresentation(s);
+
+
+    // Selected color theme
+
     const col = (
       THEMES[s.theme] || '#000000'
     ).slice(1);
 
 
-    // Language selector
+    /* ======================================
+       LANGUAGE MANAGEMENT
+    ====================================== */
 
     const tr = (en, bangla) =>
       bn ? bangla : en;
 
 
-    // Bengali numbers
+    // Bengali number formatting
 
     const num = value => {
 
-      const text = String(value ?? '');
+      const text =
+        String(value ?? '');
 
       if (!bn) return text;
 
@@ -397,18 +495,27 @@ const Download = {
       num(fmtDate(value));
 
 
-    // University information
+    /* ======================================
+       UNIVERSITY INFORMATION
+    ====================================== */
 
     const university = bn
+
       ? FIXED.uniBn
+
       : FIXED.uni;
 
+
     const department = bn
+
       ? FIXED.deptBn
+
       : FIXED.dept;
 
 
-    // Document type
+    /* ======================================
+       DOCUMENT TYPE
+    ====================================== */
 
     const docType =
 
@@ -418,65 +525,100 @@ const Download = {
 
         : bn
 
-          ? (COVER_BN[docLabel(d)] || docLabel(d))
+          ? (
+              COVER_BN[docLabel(d)] ||
+              docLabel(d)
+            )
 
           : docLabel(d);
 
 
-    // Document field labels
+    /* ======================================
+       DOCUMENT FIELD LABELS
+    ====================================== */
 
     const kinds = {
 
       Assignment: [
+
         'অ্যাসাইনমেন্ট নম্বর',
+
         'অ্যাসাইনমেন্টের নাম'
+
       ],
 
       Experiment: [
+
         'পরীক্ষণ নম্বর',
+
         'পরীক্ষণের নাম'
+
       ],
 
       Project: [
+
         'প্রজেক্ট নম্বর',
+
         'প্রজেক্টের নাম'
+
       ],
 
       Presentation: [
+
         'প্রেজেন্টেশন নম্বর',
+
         'প্রেজেন্টেশনের নাম'
+
       ]
 
     };
 
+
     const kind = docKind(d);
 
     const kindLabels = kinds[kind] || [
+
       'নম্বর',
+
       'শিরোনাম'
+
     ];
 
+
     const numberLabel = bn
+
       ? kindLabels[0]
+
       : `${kind} No`;
 
+
     const nameLabel = bn
+
       ? kindLabels[1]
+
       : `${kind} Name`;
 
 
-    // Teacher designation
+    /* ======================================
+       TEACHER DESIGNATION
+    ====================================== */
 
     const designation = value =>
 
       bn
 
-        ? (COVER_BN[value] || value || '')
+        ? (
+            COVER_BN[value] ||
+            value ||
+            ''
+          )
 
         : (value || '');
 
 
-    // Borders
+    /* ======================================
+       BORDER CONFIGURATION
+    ====================================== */
 
     const none = {
 
@@ -488,6 +630,7 @@ const Download = {
 
     };
 
+
     const line = {
 
       style: D.BorderStyle.SINGLE,
@@ -497,6 +640,7 @@ const Download = {
       color: col
 
     };
+
 
     const noB = {
 
@@ -511,7 +655,22 @@ const Download = {
     };
 
 
-    // Bengali and English fonts
+    const allB = {
+
+      top: line,
+
+      bottom: line,
+
+      left: line,
+
+      right: line
+
+    };
+
+
+    /* ======================================
+       BENGALI AND ENGLISH FONTS
+    ====================================== */
 
     const FNT = {
 
@@ -526,7 +685,9 @@ const Download = {
     };
 
 
-    // Text run
+    /* ======================================
+       TEXT RUN
+    ====================================== */
 
     const R = (text, o = {}) =>
 
@@ -536,11 +697,13 @@ const Download = {
 
         bold: o.bold || false,
 
-        boldComplexScript: o.bold || false,
+        boldComplexScript:
+          o.bold || false,
 
         size: (o.size || 12) * 2,
 
-        sizeComplexScript: (o.size || 12) * 2,
+        sizeComplexScript:
+          (o.size || 12) * 2,
 
         color: o.color || '000000',
 
@@ -549,7 +712,9 @@ const Download = {
       });
 
 
-    // Paragraph
+    /* ======================================
+       PARAGRAPH
+    ====================================== */
 
     const P = (runs, o = {}) =>
 
@@ -566,13 +731,17 @@ const Download = {
         },
 
         children: Array.isArray(runs)
+
           ? runs
+
           : [runs]
 
       });
 
 
-    // Table cell
+    /* ======================================
+       STANDARD TABLE CELL
+    ====================================== */
 
     const cell = (children, box = false) =>
 
@@ -590,17 +759,7 @@ const Download = {
 
         borders: box
 
-          ? {
-
-              top: line,
-
-              bottom: line,
-
-              left: line,
-
-              right: line
-
-            }
+          ? allB
 
           : noB,
 
@@ -619,7 +778,9 @@ const Download = {
       });
 
 
-    // Table
+    /* ======================================
+       STANDARD TABLE
+    ====================================== */
 
     const tbl = rows =>
 
@@ -648,14 +809,215 @@ const Download = {
       });
 
 
-    // Document content
+    /* ======================================
+       PRESENTATION STUDENT TABLE CELL
+    ====================================== */
+
+    const presentationCell = (
+      text,
+      width,
+      header = false
+    ) =>
+
+      new D.TableCell({
+
+        width: {
+
+          size: width,
+
+          type: D.WidthType.PERCENTAGE
+
+        },
+
+        borders: allB,
+
+        margins: {
+
+          top: 100,
+
+          bottom: 100,
+
+          left: 100,
+
+          right: 100
+
+        },
+
+        ...(header ? {
+
+          shading: {
+
+            fill: 'F1F5F9'
+
+          }
+
+        } : {}),
+
+        children: [
+
+          P(
+
+            R(text, {
+
+              bold: header,
+
+              size: bn ? 10 : 11,
+
+              color: header
+
+                ? col
+
+                : '000000'
+
+            }),
+
+            {
+
+              align: header
+
+                ? A.CENTER
+
+                : A.LEFT,
+
+              after: 0
+
+            }
+
+          )
+
+        ]
+
+      });
+
+
+    /* ======================================
+       GROUP PRESENTATION STUDENT TABLE
+    ====================================== */
+
+    const presentationTable = students => {
+
+      const rows = [];
+
+
+      // Table header
+
+      rows.push(
+
+        new D.TableRow({
+
+          tableHeader: true,
+
+          cantSplit: true,
+
+          children: [
+
+            presentationCell(
+
+              tr(
+                'Student Name',
+                'শিক্ষার্থীর নাম'
+              ),
+
+              60,
+
+              true
+
+            ),
+
+            presentationCell(
+
+              tr(
+                'Student ID',
+                'শিক্ষার্থী আইডি'
+              ),
+
+              40,
+
+              true
+
+            )
+
+          ]
+
+        })
+
+      );
+
+
+      // Student information rows
+
+      students.forEach(student => {
+
+        rows.push(
+
+          new D.TableRow({
+
+            cantSplit: true,
+
+            children: [
+
+              presentationCell(
+
+                student.name || '',
+
+                60
+
+              ),
+
+              presentationCell(
+
+                student.id || '',
+
+                40
+
+              )
+
+            ]
+
+          })
+
+        );
+
+      });
+
+
+      return new D.Table({
+
+        width: {
+
+          size: 100,
+
+          type: D.WidthType.PERCENTAGE
+
+        },
+
+        borders: {
+
+          ...allB,
+
+          insideHorizontal: line,
+
+          insideVertical: line
+
+        },
+
+        rows
+
+      });
+
+    };
+
+
+    /* ======================================
+       DOCUMENT CONTENT
+    ====================================== */
 
     const kids = [];
 
 
-    // ========================================
-    // UNIVERSITY LOGO
-    // ========================================
+    /* ======================================
+       UNIVERSITY LOGO
+    ====================================== */
 
     const baust = await this.img(
 
@@ -664,6 +1026,7 @@ const Download = {
       90
 
     );
+
 
     if (baust) {
 
@@ -702,9 +1065,9 @@ const Download = {
     }
 
 
-    // ========================================
-    // UNIVERSITY HEADER
-    // ========================================
+    /* ======================================
+       UNIVERSITY HEADER
+    ====================================== */
 
     kids.push(
 
@@ -755,9 +1118,9 @@ const Download = {
     );
 
 
-    // ========================================
-    // DOCUMENT TITLE
-    // ========================================
+    /* ======================================
+       DOCUMENT TITLE
+    ====================================== */
 
     kids.push(
 
@@ -786,9 +1149,9 @@ const Download = {
     );
 
 
-    // ========================================
-    // COURSE DETAILS
-    // ========================================
+    /* ======================================
+       COURSE INFORMATION
+    ====================================== */
 
     const fld = (label, value) =>
 
@@ -819,7 +1182,10 @@ const Download = {
 
       fld(
 
-        tr('Course Title', 'কোর্সের নাম'),
+        tr(
+          'Course Title',
+          'কোর্সের নাম'
+        ),
 
         d.courseTitle
 
@@ -827,7 +1193,10 @@ const Download = {
 
       fld(
 
-        tr('Course Code', 'কোর্স কোড'),
+        tr(
+          'Course Code',
+          'কোর্স কোড'
+        ),
 
         d.code
 
@@ -905,98 +1274,200 @@ const Download = {
     }
 
 
-    // ========================================
-    // STUDENT INFORMATION
-    // ========================================
+    /* ======================================
+       SUBMITTED BY AND SUBMITTED TO
+    ====================================== */
 
     const by = [];
 
     const to = [];
 
+
     const T12 = text =>
 
-      P(R(text, { size: 12 }));
+      P(
+
+        R(text, {
+
+          size: 12
+
+        })
+
+      );
 
 
-    s.students.forEach(student => {
+    const students =
+      Array.isArray(s.students)
+
+        ? s.students
+
+        : [];
+
+
+    const teachers =
+      Array.isArray(s.teachers)
+
+        ? s.teachers
+
+        : [];
+
+
+    /* ======================================
+       PRESENTATION STUDENT INFORMATION
+
+       Only Student Name and Student ID
+    ====================================== */
+
+    if (presentation) {
 
       by.push(
 
-        T12(
+        presentationTable(students),
 
-          `${tr('Name', 'নাম')}: ${student.name || ''}`
+        P(
 
-        ),
+          R('', {
 
-        T12(
+            size: 2
 
-          `${tr('ID', 'আইডি')}: ${student.id || ''}`
+          }),
 
-        ),
+          {
 
-        T12(
+            after: 0
 
-          `${tr('Level', 'লেভেল')}: ${num(student.level)}     ${tr('Term', 'টার্ম')}: ${num(student.term)}`
-
-        ),
-
-        T12(
-
-          `${tr('Batch', 'ব্যাচ')}: ${num(student.batch)}`
+          }
 
         )
 
       );
 
-    });
+    }
 
 
-    by.push(
+    /* ======================================
+       STANDARD STUDENT INFORMATION
 
-      P(
+       Assignment, Lab Report,
+       Project Report and Other
+    ====================================== */
 
-        R(
+    else {
 
-          `${tr('Date of Experiment', 'পরীক্ষণের তারিখ')}: ${date(d.expDate)}`,
+      students.forEach(student => {
 
-          { size: 12 }
+        by.push(
+
+          T12(
+
+            `${tr(
+              'Name',
+              'নাম'
+            )}: ${student.name || ''}`
+
+          ),
+
+          T12(
+
+            `${tr(
+              'ID',
+              'আইডি'
+            )}: ${student.id || ''}`
+
+          ),
+
+          T12(
+
+            `${tr(
+              'Level',
+              'লেভেল'
+            )}: ${num(student.level)}     ${tr(
+              'Term',
+              'টার্ম'
+            )}: ${num(student.term)}`
+
+          ),
+
+          T12(
+
+            `${tr(
+              'Batch',
+              'ব্যাচ'
+            )}: ${num(student.batch)}`
+
+          )
+
+        );
+
+      });
+
+
+      // Preserve dates for standard documents
+
+      by.push(
+
+        P(
+
+          R(
+
+            `${tr(
+              'Date of Experiment',
+              'পরীক্ষণের তারিখ'
+            )}: ${date(d.expDate)}`,
+
+            {
+
+              size: 12
+
+            }
+
+          ),
+
+          {
+
+            before: 200
+
+          }
 
         ),
 
-        {
+        T12(
 
-          before: 200
+          `${tr(
+            'Date of Submission',
+            'জমাদানের তারিখ'
+          )}: ${date(d.subDate)}`
 
-        }
+        )
 
-      ),
+      );
 
-      T12(
-
-        `${tr('Date of Submission', 'জমাদানের তারিখ')}: ${date(d.subDate)}`
-
-      )
-
-    );
+    }
 
 
-    // ========================================
-    // TEACHER INFORMATION
-    // ========================================
+    /* ======================================
+       TEACHER INFORMATION
+    ====================================== */
 
-    s.teachers.forEach(teacher => {
+    teachers.forEach(teacher => {
 
       to.push(
 
         T12(
 
-          `${tr('Name of Teacher', 'শিক্ষকের নাম')}: ${teacher.name || ''}`
+          `${tr(
+            'Name of Teacher',
+            'শিক্ষকের নাম'
+          )}: ${teacher.name || ''}`
 
         ),
 
         T12(
 
-          `${tr('Designation', 'পদবি')}: ${designation(teacher.desig)}`
+          `${tr(
+            'Designation',
+            'পদবি'
+          )}: ${designation(teacher.desig)}`
 
         )
 
@@ -1004,6 +1475,8 @@ const Download = {
 
     });
 
+
+    // Teacher signature
 
     to.push(
 
@@ -1011,9 +1484,16 @@ const Download = {
 
         R(
 
-          `${tr('Signature', 'স্বাক্ষর')}:`,
+          `${tr(
+            'Signature',
+            'স্বাক্ষর'
+          )}:`,
 
-          { size: 12 }
+          {
+
+            size: 12
+
+          }
 
         ),
 
@@ -1028,9 +1508,9 @@ const Download = {
     );
 
 
-    // ========================================
-    // SUBMISSION TABLE
-    // ========================================
+    /* ======================================
+       FINAL SUBMISSION TABLE
+    ====================================== */
 
     kids.push(
 
@@ -1104,6 +1584,7 @@ const Download = {
 
         }),
 
+
         new D.TableRow({
 
           height: {
@@ -1129,9 +1610,9 @@ const Download = {
     );
 
 
-    // ========================================
-    // A4 PAGE BORDER
-    // ========================================
+    /* ======================================
+       A4 PAGE BORDER
+    ====================================== */
 
     const b = {
 
@@ -1146,9 +1627,9 @@ const Download = {
     };
 
 
-    // ========================================
-    // GENERATE WORD DOCUMENT
-    // ========================================
+    /* ======================================
+       GENERATE WORD DOCUMENT
+    ====================================== */
 
     const doc = new D.Document({
 
@@ -1217,10 +1698,26 @@ const Download = {
     });
 
 
-    const blob = await D.Packer.toBlob(doc);
+    /* ======================================
+       SAVE WORD DOCUMENT
+    ====================================== */
 
-    this.save(blob, this.fname('docx'));
+    const blob =
+      await D.Packer.toBlob(doc);
+
+    this.save(
+
+      blob,
+
+      this.fname('docx')
+
+    );
 
   }
 
 };
+
+
+/* ==========================================
+   END OF DOWNLOAD MANAGEMENT SYSTEM
+========================================== */
