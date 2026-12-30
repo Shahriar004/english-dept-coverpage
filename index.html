@@ -1,45 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1, viewport-fit=cover">
 
   <title>BAUST English Cover Page Generator</title>
 
-  <meta name="description" content="Create professional Bengali and English academic cover pages for the Department of English, BAUST.">
+  <meta name="description"
+        content="Create professional Bengali and English academic cover pages for the Department of English, BAUST.">
+
   <meta name="theme-color" content="#1E293B">
 
   <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
 
-  <!-- CSS Files -->
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+  <!-- Project CSS Files -->
+
   <link rel="stylesheet" href="css/style.css?v=12">
   <link rel="stylesheet" href="css/form.css?v=12">
   <link rel="stylesheet" href="css/cover.css?v=13">
   <link rel="stylesheet" href="css/responsive.css?v=12">
+
 </head>
 
 <body>
 
-  <!-- WEBSITE HEADER -->
+  <!-- ======================================
+       WEBSITE HEADER
+  ======================================= -->
 
   <header class="site-header">
 
     <div class="brand">
 
       <img
-  class="hlogo"
-  src="assets/eng-logo.png"
-  alt="English Department logo"
-  onerror="this.style.visibility='hidden'"
-   >
+        class="hlogo"
+        src="assets/eng-logo.png"
+        alt="English Department logo"
+        onerror="this.style.visibility='hidden'"
+      >
 
       <div class="brand-text">
 
-        <strong>Department of English (ENG)</strong>
+        <strong>
+          Department of English (ENG)
+        </strong>
 
         <span>
           Bangladesh Army University of Science and Technology (BAUST)
@@ -51,7 +69,9 @@
 
     <nav class="nav">
 
-      <a href="#create" data-i="Create">Create</a>
+      <a href="#create" data-i="Create">
+        Create
+      </a>
 
       <button
         type="button"
@@ -60,6 +80,8 @@
         data-i="Help">
         Help
       </button>
+
+      <!-- Website Language Switcher -->
 
       <div class="langsw" id="langSw">
 
@@ -78,7 +100,9 @@
   </header>
 
 
-  <!-- HERO SECTION -->
+  <!-- ======================================
+       HERO SECTION
+  ======================================= -->
 
   <section class="hero">
 
@@ -95,13 +119,17 @@
       class="btn"
       id="sampleBtn"
       data-i="Fill Sample">
+
       Fill Sample
+
     </button>
 
   </section>
 
 
-  <!-- MAIN WORKSPACE -->
+  <!-- ======================================
+       MAIN WORKSPACE
+  ======================================= -->
 
   <main id="create" class="shell workspace">
 
@@ -125,34 +153,64 @@
           <i id="barFill"></i>
         </div>
 
+        <!-- Step Navigation -->
+
         <ol class="steps" id="steps">
 
           <li>
+
             <button type="button" data-step="1">
+
               <em>01</em>
-              <span data-i="Document">Document</span>
+
+              <span data-i="Document">
+                Document
+              </span>
+
             </button>
+
           </li>
 
           <li>
+
             <button type="button" data-step="2">
+
               <em>02</em>
-              <span data-i="Teacher">Teacher</span>
+
+              <span data-i="Teacher">
+                Teacher
+              </span>
+
             </button>
+
           </li>
 
           <li>
+
             <button type="button" data-step="3">
+
               <em>03</em>
-              <span data-i="Student">Student</span>
+
+              <span data-i="Student">
+                Student
+              </span>
+
             </button>
+
           </li>
 
           <li>
+
             <button type="button" data-step="4">
+
               <em>04</em>
-              <span data-i="Design">Design</span>
+
+              <span data-i="Design">
+                Design
+              </span>
+
             </button>
+
           </li>
 
         </ol>
@@ -160,11 +218,16 @@
       </div>
 
 
-      <!-- FORM CONTAINER -->
+      <!-- ==================================
+           FORM CONTAINER
+      =================================== -->
 
       <div class="card" id="stepBox">
 
-        <!-- STEP 01: DOCUMENT INFORMATION -->
+
+        <!-- ==================================
+             STEP 01: DOCUMENT INFORMATION
+        =================================== -->
 
         <section class="step" data-step="1">
 
@@ -188,23 +251,28 @@
                   Select type
                 </option>
 
-                <option value="Assignment" data-i="Assignment">
+                <option value="Assignment"
+                        data-i="Assignment">
                   Assignment
                 </option>
 
-                <option value="Lab Report" data-i="Lab Report">
+                <option value="Lab Report"
+                        data-i="Lab Report">
                   Lab Report
                 </option>
 
-                <option value="Project Report" data-i="Project Report">
+                <option value="Project Report"
+                        data-i="Project Report">
                   Project Report
                 </option>
 
-                <option value="Presentation Report" data-i="Presentation Report">
+                <option value="Presentation Report"
+                        data-i="Presentation Report">
                   Presentation Report
                 </option>
 
-                <option value="Other" data-i="Other">
+                <option value="Other"
+                        data-i="Other">
                   Other
                 </option>
 
@@ -285,7 +353,7 @@
             </label>
 
 
-            <!-- Assignment Title -->
+            <!-- Document Title -->
 
             <label class="full">
 
@@ -358,7 +426,9 @@
         </section>
 
 
-        <!-- STEP 02: TEACHER INFORMATION -->
+        <!-- ==================================
+             STEP 02: TEACHER INFORMATION
+        =================================== -->
 
         <section class="step" data-step="2" hidden>
 
@@ -381,7 +451,9 @@
         </section>
 
 
-        <!-- STEP 03: STUDENT INFORMATION -->
+        <!-- ==================================
+             STEP 03: STUDENT INFORMATION
+        =================================== -->
 
         <section class="step" data-step="3" hidden>
 
@@ -404,7 +476,9 @@
         </section>
 
 
-        <!-- STEP 04: DESIGN AND DOWNLOAD -->
+        <!-- ==================================
+             STEP 04: DESIGN AND DOWNLOAD
+        =================================== -->
 
         <section class="step" data-step="4" hidden>
 
@@ -418,28 +492,45 @@
 
             <label>
 
-              <span data-i="Template">Template</span>
+              <span data-i="Template">
+                Template
+              </span>
 
               <select id="tplSel">
 
-                <option value="1">
+                <option value="1"
+                        data-i="1 · Classic Academic">
+
                   1 · Classic Academic
+
                 </option>
 
-                <option value="2">
+                <option value="2"
+                        data-i="2 · Modern Minimal">
+
                   2 · Modern Minimal
+
                 </option>
 
-                <option value="3">
+                <option value="3"
+                        data-i="3 · Navy Blue Professional">
+
                   3 · Navy Blue Professional
+
                 </option>
 
-                <option value="4">
+                <option value="4"
+                        data-i="4 · Black &amp; White Formal">
+
                   4 · Black &amp; White Formal
+
                 </option>
 
-                <option value="5">
+                <option value="5"
+                        data-i="5 · Royal Blue Academic">
+
                   5 · Royal Blue Academic
+
                 </option>
 
               </select>
@@ -447,32 +538,49 @@
             </label>
 
 
-            <!-- Color Theme -->
+            <!-- Color Theme Selection -->
 
             <label>
 
-              <span data-i="Color theme">Color theme</span>
+              <span data-i="Color theme">
+                Color theme
+              </span>
 
               <select id="themeSel">
 
-                <option value="bw">
+                <option value="bw"
+                        data-i="Black &amp; White">
+
                   Black &amp; White
+
                 </option>
 
-                <option value="navy">
+                <option value="navy"
+                        data-i="Navy Blue">
+
                   Navy Blue
+
                 </option>
 
-                <option value="royal">
+                <option value="royal"
+                        data-i="Royal Blue">
+
                   Royal Blue
+
                 </option>
 
-                <option value="grey">
+                <option value="grey"
+                        data-i="Dark Grey">
+
                   Dark Grey
+
                 </option>
 
-                <option value="charcoal">
+                <option value="charcoal"
+                        data-i="Charcoal">
+
                   Charcoal
+
                 </option>
 
               </select>
@@ -480,7 +588,7 @@
             </label>
 
 
-            <!-- Cover Page Language -->
+            <!-- Independent Cover Page Language -->
 
             <label>
 
@@ -541,6 +649,9 @@
 
           </div>
 
+
+          <!-- Download Instructions -->
+
           <p
             class="hint"
             data-i="Use the step buttons above to go back and edit. Nothing is lost when you switch template or theme.">
@@ -555,7 +666,9 @@
       </div>
 
 
-      <!-- FORM NAVIGATION -->
+      <!-- ==================================
+           FORM NAVIGATION BUTTONS
+      =================================== -->
 
       <div class="nav-row">
 
@@ -593,12 +706,17 @@
     </div>
 
 
-    <!-- LIVE COVER PAGE PREVIEW -->
+    <!-- ====================================
+         LIVE COVER PAGE PREVIEW
+    ===================================== -->
 
-    <aside class="preview-pane" aria-label="Live preview">
+    <aside class="preview-pane"
+           aria-label="Live preview">
 
       <div class="pv-title" data-i="Live preview">
+
         Live preview
+
       </div>
 
       <div class="preview-frame" id="frame">
@@ -609,7 +727,8 @@
             id="page"
             class="page"
             lang="en"
-            dir="ltr">
+            dir="ltr"
+            data-theme="bw">
           </div>
 
         </div>
@@ -621,14 +740,18 @@
   </main>
 
 
-  <!-- ABOUT SECTION -->
+  <!-- ======================================
+       ABOUT SECTION
+  ======================================= -->
 
   <section class="shell about" id="about">
 
     <div class="card">
 
       <h2 data-i="About English Cover Page Generator">
+
         About English Cover Page Generator
+
       </h2>
 
       <p data-i="Designed specifically for undergraduate students of the Department of English at Bangladesh Army University of Science and Technology (BAUST), this utility eliminates manual formatting inconsistencies in Word processors.">
@@ -653,7 +776,9 @@
       <!-- Academic Specifications -->
 
       <h3 data-i="Standard Academic Specifications">
+
         Standard Academic Specifications
+
       </h3>
 
       <dl class="specs">
@@ -712,15 +837,21 @@
             Cover page language
           </dt>
 
-          <dd>English / বাংলা</dd>
+          <dd>
+            English / বাংলা
+          </dd>
 
         </div>
 
         <div>
 
-          <dt>Download Formats</dt>
+          <dt>
+            Download Formats
+          </dt>
 
-          <dd>PDF, PNG &amp; Word</dd>
+          <dd>
+            PDF, PNG &amp; Word
+          </dd>
 
         </div>
 
@@ -743,7 +874,9 @@
   </section>
 
 
-  <!-- TOAST NOTIFICATION -->
+  <!-- ======================================
+       TOAST NOTIFICATION
+  ======================================= -->
 
   <div
     id="toast"
@@ -753,7 +886,9 @@
   </div>
 
 
-  <!-- WEBSITE FOOTER -->
+  <!-- ======================================
+       WEBSITE FOOTER
+  ======================================= -->
 
   <footer class="sf">
 
@@ -801,7 +936,9 @@
         <p>
 
           <a href="mailto:santo.ictbaust25@gmail.com">
+
             santo.ictbaust25@gmail.com
+
           </a>
 
         </p>
@@ -809,7 +946,9 @@
         <p>
 
           <a href="mailto:smhimel2023@gmail.com">
+
             smhimel2023@gmail.com
+
           </a>
 
         </p>
@@ -855,12 +994,14 @@
               fill="currentColor"
               aria-hidden="true">
 
-              <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.89-3.89 1.15 0 2.36.2 2.36.2v2.46h-1.33c-1.31 0-1.72.81-1.72 1.64V12h2.93l-.47 2.89h-2.46v6.99A10 10 0 0 0 22 12z"/>
+              <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/>
 
             </svg>
 
             <span data-i="ENG Department Facebook Page">
+
               ENG Department Facebook Page
+
             </span>
 
           </a>
@@ -893,20 +1034,24 @@
     </div>
 
 
-    <!-- Footer Bottom -->
+    <!-- Copyright -->
 
     <div class="sf-bar">
 
       © <span id="year"></span>
 
       <span data-i="Cover Page Generator">
+
         Cover Page Generator
+
       </span>
 
       ·
 
       <span data-i="All rights reserved.">
+
         All rights reserved.
+
       </span>
 
     </div>
@@ -914,7 +1059,9 @@
   </footer>
 
 
-  <!-- HELP DIALOG -->
+  <!-- ======================================
+       HELP DIALOG
+  ======================================= -->
 
   <dialog id="helpDlg">
 
@@ -926,8 +1073,8 @@
 
       Fill in the steps and watch the cover page
       update on the right. Download it as PDF,
-      PNG or Word when you are done. Your details
-      never leave this browser.
+      PNG or Word when you are done.
+      Your details never leave this browser.
 
     </p>
 
@@ -950,17 +1097,27 @@
   </dialog>
 
 
-  <!-- EXTERNAL JAVASCRIPT LIBRARIES -->
+  <!-- ======================================
+       EXTERNAL JAVASCRIPT LIBRARIES
+  ======================================= -->
+
+  <!-- HTML to Canvas -->
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
+  <!-- PDF Generator -->
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Word Document Generator -->
 
   <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
 
 
-  <!-- PROJECT JAVASCRIPT FILES -->
-  <!-- DO NOT CHANGE THE LOADING ORDER -->
+  <!-- ======================================
+       PROJECT JAVASCRIPT FILES
+       DO NOT CHANGE THE LOADING ORDER
+  ======================================= -->
 
   <script src="js/config.js?v=12"></script>
 
@@ -970,7 +1127,7 @@
 
   <script src="js/templates.js?v=12"></script>
 
-  <script src="js/preview.js?v=12"></script>
+  <script src="js/preview.js?v=13"></script>
 
   <script src="js/form.js?v=12"></script>
 
@@ -978,7 +1135,8 @@
 
   <script src="js/counter.js?v=12"></script>
 
-  <script src="js/app.js?v=12"></script>
+  <script src="js/app.js?v=13"></script>
 
 </body>
+
 </html>
