@@ -744,3 +744,43 @@
   }
 
 }
+
+/* =========================================
+   DYNAMIC COVER PAGE COLOR THEME
+========================================= */
+
+.page {
+  --c: #000000;
+  background-color: #ffffff;
+  color: #000000;
+}
+
+/* Academic headings */
+
+.page .dept,
+.page .uni,
+.page .doctype,
+.page .bh {
+  color: var(--c) !important;
+}
+
+/* Cover page borders */
+
+.page,
+.page::before,
+.page::after,
+.page .doctype,
+.page .box,
+.page .bh {
+  border-color: var(--c) !important;
+}
+
+/* Template-specific theme colors */
+
+.page.t1,
+.page.t2,
+.page.t3,
+.page.t4,
+.page.t5 {
+  border-color: var(--c) !important;
+}
