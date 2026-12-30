@@ -1,0 +1,746 @@
+/* ==========================================
+   BAUST ENGLISH COVER PAGE GENERATOR
+   Bengali & English Academic Cover Pages
+========================================== */
+
+
+/* ==========================================
+   01. BASE A4 PAGE
+========================================== */
+
+.page {
+  --c: #000000;
+
+  width: 794px;
+  height: 1123px;
+
+  background: #ffffff;
+  color: #111111;
+
+  font-family:
+    "Times New Roman",
+    Times,
+    "Noto Serif Bengali",
+    serif;
+
+  position: relative;
+
+  padding: 72px 56px 64px;
+
+  display: flex;
+  flex-direction: column;
+
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.page * {
+  box-sizing: border-box;
+}
+
+.page::after {
+  content: "";
+
+  position: absolute;
+  inset: 34px;
+
+  border: 1px solid var(--c);
+
+  pointer-events: none;
+}
+
+
+/* ==========================================
+   02. UNIVERSITY LOGO
+========================================== */
+
+.page .logos {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+}
+
+.page .logos img,
+.page .logo-ph {
+  height: 108px;
+  width: auto;
+
+  max-width: 150px;
+
+  object-fit: contain;
+}
+
+.logo-ph {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px dashed #999999;
+
+  color: #777777;
+
+  font: 11px Arial;
+
+  width: 84px;
+
+  text-align: center;
+}
+
+
+/* ==========================================
+   03. UNIVERSITY HEADER
+========================================== */
+
+.hd {
+  text-align: center;
+}
+
+.dept {
+  margin: 18px 0 8px;
+
+  font-size: 21px;
+  font-weight: 700;
+
+  color: var(--c);
+}
+
+.uni {
+  font-size: 18px;
+  font-weight: 700;
+
+  color: var(--c);
+
+  line-height: 1.4;
+}
+
+
+/* ==========================================
+   04. DOCUMENT TITLE
+========================================== */
+
+.doctype {
+  font-size: 54px;
+  font-weight: 700;
+
+  text-align: center;
+
+  margin: 40px 0 36px;
+
+  color: var(--c);
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   05. COURSE INFORMATION
+========================================== */
+
+.fields {
+  font-size: 24px;
+
+  line-height: 1.35;
+}
+
+.fields p {
+  margin: 0 0 12px;
+}
+
+.fv {
+  overflow-wrap: anywhere;
+
+  word-break: normal;
+}
+
+
+/* ==========================================
+   06. STUDENT AND TEACHER INFORMATION
+========================================== */
+
+.boxes {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  gap: 28px;
+
+  margin-top: auto;
+}
+
+.boxes > div {
+  display: flex;
+
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+.boxes .box {
+  flex: 1;
+}
+
+.bh {
+  font-size: 23px;
+  font-weight: 700;
+
+  margin: 0 0 10px;
+
+  color: var(--c);
+}
+
+.box {
+  border: 1px solid var(--c);
+
+  padding: 18px 16px;
+
+  min-height: 250px;
+
+  display: flex;
+  flex-direction: column;
+
+  font-size: 19px;
+  line-height: 1.35;
+
+  overflow-wrap: anywhere;
+}
+
+.box p {
+  margin: 0 0 12px;
+}
+
+.box p:last-child {
+  margin-bottom: 0;
+}
+
+.box .sig {
+  margin-top: 44px;
+}
+
+.box .dt {
+  margin-top: 18px;
+}
+
+.ps + .ps {
+  border-top: 1px solid #bbbbbb;
+
+  margin-top: 4px;
+  padding-top: 10px;
+}
+
+.box .push {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+.sp {
+  display: inline-block;
+
+  width: 34px;
+}
+
+
+/* ==========================================
+   07. DENSE MODE
+   Multiple Students and Teachers
+========================================== */
+
+.dense .box {
+  font-size: 15px;
+}
+
+.dense .box p {
+  margin-bottom: 6px;
+}
+
+.dense .fields {
+  font-size: 17px;
+}
+
+
+/* ==========================================
+   08. TEMPLATE 01
+   Classic Academic
+========================================== */
+
+.t1 {
+  background: #ffffff;
+}
+
+
+/* ==========================================
+   09. TEMPLATE 02
+   Modern Minimal
+========================================== */
+
+.t2::after {
+  display: none;
+}
+
+.t2 {
+  padding-left: 92px;
+}
+
+.t2::before {
+  content: "";
+
+  position: absolute;
+
+  left: 46px;
+  top: 46px;
+  bottom: 46px;
+
+  width: 3px;
+
+  background: var(--c);
+}
+
+.t2 .logos {
+  justify-content: center;
+
+  gap: 0;
+}
+
+.t2 .hd {
+  text-align: left;
+}
+
+.t2 .doctype {
+  text-align: left;
+
+  font-size: 50px;
+
+  margin: 44px 0 34px;
+}
+
+.t2 .box {
+  border: 0;
+
+  border-top: 2px solid var(--c);
+
+  padding: 14px 0 0;
+
+  min-height: 230px;
+}
+
+
+/* ==========================================
+   10. TEMPLATE 03
+   Navy Blue Professional
+========================================== */
+
+.t3::after {
+  display: none;
+}
+
+.t3 {
+  border-top: 16px solid var(--c);
+
+  border-bottom: 5px solid var(--c);
+}
+
+.t3 .logos {
+  justify-content: center;
+
+  gap: 34px;
+}
+
+.t3 .doctype {
+  border-top: 1px solid var(--c);
+
+  border-bottom: 1px solid var(--c);
+
+  padding: 12px 0;
+
+  margin: 44px 0 36px;
+}
+
+.t3 .box {
+  border: 0;
+
+  border-top: 4px solid var(--c);
+
+  background: #ffffff;
+}
+
+
+/* ==========================================
+   11. TEMPLATE 04
+   Black & White Formal
+========================================== */
+
+.t4::after {
+  inset: 30px;
+
+  border: 4px double var(--c);
+}
+
+.t4 .doctype {
+  border: 1.5px solid var(--c);
+
+  padding: 12px;
+
+  margin: 44px 40px 36px;
+
+  letter-spacing: 3px;
+
+  text-transform: uppercase;
+
+  font-size: 38px;
+}
+
+.t4 .box {
+  border-width: 2px;
+}
+
+
+/* ==========================================
+   12. TEMPLATE 05
+   Royal Blue Academic
+========================================== */
+
+.t5::after {
+  display: none;
+}
+
+.t5 .hd {
+  border-bottom: 3px solid var(--c);
+
+  padding-bottom: 18px;
+}
+
+.t5 .doctype {
+  text-align: left;
+
+  border-left: 7px solid var(--c);
+
+  padding-left: 18px;
+
+  font-size: 38px;
+
+  margin: 40px 0 32px;
+}
+
+.t5 .box {
+  border: 1.5px solid var(--c);
+
+  border-top-width: 6px;
+}
+
+
+/* ==========================================
+   13. BENGALI COVER PAGE
+========================================== */
+
+.page.lang-bn,
+.page[lang="bn"] {
+
+  font-family:
+    "Noto Serif Bengali",
+    "Nirmala UI",
+    "SolaimanLipi",
+    "Kalpurush",
+    serif;
+
+  line-height: 1.6;
+
+  letter-spacing: normal;
+
+  word-spacing: normal;
+
+  font-kerning: normal;
+
+  font-variant-ligatures: normal;
+}
+
+
+/* Bengali Department Name */
+
+.page.lang-bn .dept {
+  font-size: 23px;
+
+  font-weight: 700;
+
+  line-height: 1.6;
+
+  margin: 18px 0 6px;
+}
+
+
+/* Bengali University Name */
+
+.page.lang-bn .uni {
+  font-size: 19px;
+
+  font-weight: 700;
+
+  line-height: 1.65;
+
+  letter-spacing: normal;
+}
+
+
+/* Bengali Document Title */
+
+.page.lang-bn .doctype {
+  font-size: 44px;
+
+  font-weight: 700;
+
+  line-height: 1.5;
+
+  letter-spacing: normal;
+
+  text-transform: none;
+
+  margin-top: 34px;
+  margin-bottom: 30px;
+}
+
+
+/* Bengali Course Information */
+
+.page.lang-bn .fields {
+  font-size: 22px;
+
+  line-height: 1.65;
+}
+
+.page.lang-bn .fields p {
+  margin-bottom: 10px;
+}
+
+
+/* Bengali Submitted By / Submitted To */
+
+.page.lang-bn .bh {
+  font-size: 20px;
+
+  font-weight: 700;
+
+  line-height: 1.55;
+
+  margin-bottom: 10px;
+
+  letter-spacing: normal;
+}
+
+
+/* Bengali Information Box */
+
+.page.lang-bn .box {
+  font-size: 17px;
+
+  line-height: 1.65;
+
+  padding: 18px 14px;
+
+  overflow-wrap: break-word;
+
+  word-break: normal;
+}
+
+.page.lang-bn .box p {
+  margin-bottom: 10px;
+}
+
+.page.lang-bn .box p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* Bengali Signature */
+
+.page.lang-bn .box .sig {
+  margin-top: 44px;
+}
+
+
+/* Bengali Date */
+
+.page.lang-bn .box .dt {
+  margin-top: 18px;
+}
+
+
+/* Bengali Level and Term Spacing */
+
+.page.lang-bn .sp {
+  width: 20px;
+}
+
+
+/* ==========================================
+   14. BENGALI TEMPLATE ADJUSTMENTS
+========================================== */
+
+
+/* Bengali Template 01 */
+
+.page.lang-bn.t1 .doctype {
+  font-size: 44px;
+}
+
+
+/* Bengali Template 02 */
+
+.page.lang-bn.t2 .doctype {
+  font-size: 42px;
+
+  text-align: left;
+
+  margin: 38px 0 30px;
+}
+
+.page.lang-bn.t2 .box {
+  padding: 14px 0 0;
+}
+
+
+/* Bengali Template 03 */
+
+.page.lang-bn.t3 .doctype {
+  font-size: 42px;
+
+  padding: 10px 0;
+}
+
+
+/* Bengali Template 04 */
+
+.page.lang-bn.t4 .doctype {
+  font-size: 34px;
+
+  letter-spacing: normal;
+
+  text-transform: none;
+
+  margin: 38px 40px 30px;
+}
+
+
+/* Bengali Template 05 */
+
+.page.lang-bn.t5 .doctype {
+  font-size: 36px;
+
+  text-align: left;
+
+  padding-left: 18px;
+
+  margin: 34px 0 28px;
+}
+
+
+/* ==========================================
+   15. BENGALI DENSE MODE
+========================================== */
+
+.page.lang-bn.dense .box {
+  font-size: 14px;
+
+  line-height: 1.5;
+}
+
+.page.lang-bn.dense .box p {
+  margin-bottom: 5px;
+}
+
+.page.lang-bn.dense .fields {
+  font-size: 17px;
+
+  line-height: 1.5;
+}
+
+.page.lang-bn.dense .bh {
+  font-size: 18px;
+}
+
+.page.lang-bn.dense .ps + .ps {
+  margin-top: 3px;
+
+  padding-top: 6px;
+}
+
+.page.lang-bn.dense .box .sig {
+  margin-top: 24px;
+}
+
+
+/* ==========================================
+   16. PRINT SETTINGS
+========================================== */
+
+@media print {
+
+  @page {
+    size: A4 portrait;
+
+    margin: 0;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    background: #ffffff !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #page,
+  #page * {
+    visibility: visible;
+  }
+
+  #page {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    margin: 0 !important;
+
+    width: 794px !important;
+
+    height: 1123px !important;
+
+    transform: none !important;
+
+    box-shadow: none !important;
+
+    print-color-adjust: exact;
+
+    -webkit-print-color-adjust: exact;
+
+    break-inside: avoid;
+  }
+
+  .scaler {
+    transform: none !important;
+
+    width: auto !important;
+
+    height: auto !important;
+
+    margin: 0 !important;
+  }
+
+  .preview-frame {
+    padding: 0 !important;
+
+    background: #ffffff !important;
+
+    overflow: visible !important;
+  }
+
+}
