@@ -23,6 +23,8 @@
     "Noto Serif Bengali",
     serif;
 
+  line-height: 1.35;
+
   position: relative;
 
   padding: 72px 56px 64px;
@@ -51,7 +53,32 @@
 
 
 /* ==========================================
-   02. UNIVERSITY LOGO
+   02. DYNAMIC COLOR THEMES
+========================================== */
+
+.page[data-theme="bw"] {
+  --c: #000000;
+}
+
+.page[data-theme="navy"] {
+  --c: #0b2447;
+}
+
+.page[data-theme="royal"] {
+  --c: #1d4ed8;
+}
+
+.page[data-theme="grey"] {
+  --c: #555555;
+}
+
+.page[data-theme="charcoal"] {
+  --c: #333333;
+}
+
+
+/* ==========================================
+   03. UNIVERSITY LOGO
 ========================================== */
 
 .page .logos {
@@ -73,7 +100,7 @@
   object-fit: contain;
 }
 
-.logo-ph {
+.page .logo-ph {
   display: inline-flex;
 
   align-items: center;
@@ -92,14 +119,14 @@
 
 
 /* ==========================================
-   03. UNIVERSITY HEADER
+   04. UNIVERSITY HEADER
 ========================================== */
 
-.hd {
+.page .hd {
   text-align: center;
 }
 
-.dept {
+.page .dept {
   margin: 18px 0 8px;
 
   font-size: 21px;
@@ -108,7 +135,7 @@
   color: var(--c);
 }
 
-.uni {
+.page .uni {
   font-size: 18px;
   font-weight: 700;
 
@@ -119,10 +146,10 @@
 
 
 /* ==========================================
-   04. DOCUMENT TITLE
+   05. DOCUMENT TITLE
 ========================================== */
 
-.doctype {
+.page .doctype {
   font-size: 54px;
   font-weight: 700;
 
@@ -137,20 +164,26 @@
 
 
 /* ==========================================
-   05. COURSE INFORMATION
+   06. COURSE INFORMATION
 ========================================== */
 
-.fields {
+.page .fields {
   font-size: 24px;
 
   line-height: 1.35;
+
+  color: #111111;
 }
 
-.fields p {
+.page .fields p {
   margin: 0 0 12px;
 }
 
-.fv {
+.page .fields b {
+  color: var(--c);
+}
+
+.page .fv {
   overflow-wrap: anywhere;
 
   word-break: normal;
@@ -158,10 +191,10 @@
 
 
 /* ==========================================
-   06. STUDENT AND TEACHER INFORMATION
+   07. STUDENT AND TEACHER INFORMATION
 ========================================== */
 
-.boxes {
+.page .boxes {
   display: grid;
 
   grid-template-columns:
@@ -173,7 +206,7 @@
   margin-top: auto;
 }
 
-.boxes > div {
+.page .boxes > div {
   display: flex;
 
   flex-direction: column;
@@ -181,11 +214,11 @@
   min-width: 0;
 }
 
-.boxes .box {
+.page .boxes .box {
   flex: 1;
 }
 
-.bh {
+.page .bh {
   font-size: 23px;
   font-weight: 700;
 
@@ -194,7 +227,7 @@
   color: var(--c);
 }
 
-.box {
+.page .box {
   border: 1px solid var(--c);
 
   padding: 18px 16px;
@@ -207,38 +240,42 @@
   font-size: 19px;
   line-height: 1.35;
 
+  color: #111111;
+
+  background: #ffffff;
+
   overflow-wrap: anywhere;
 }
 
-.box p {
+.page .box p {
   margin: 0 0 12px;
 }
 
-.box p:last-child {
+.page .box p:last-child {
   margin-bottom: 0;
 }
 
-.box .sig {
+.page .box .sig {
   margin-top: 44px;
 }
 
-.box .dt {
+.page .box .dt {
   margin-top: 18px;
 }
 
-.ps + .ps {
-  border-top: 1px solid #bbbbbb;
+.page .ps + .ps {
+  border-top: 1px solid var(--c);
 
   margin-top: 4px;
   padding-top: 10px;
 }
 
-.box .push {
+.page .box .push {
   margin-top: auto;
   margin-bottom: 0;
 }
 
-.sp {
+.page .sp {
   display: inline-block;
 
   width: 34px;
@@ -246,47 +283,61 @@
 
 
 /* ==========================================
-   07. DENSE MODE
+   08. DENSE MODE
    Multiple Students and Teachers
 ========================================== */
 
-.dense .box {
+.page.dense .box {
   font-size: 15px;
 }
 
-.dense .box p {
+.page.dense .box p {
   margin-bottom: 6px;
 }
 
-.dense .fields {
+.page.dense .fields {
   font-size: 17px;
 }
 
+.page.dense .ps + .ps {
+  margin-top: 3px;
+
+  padding-top: 6px;
+}
+
+.page.dense .box .sig {
+  margin-top: 24px;
+}
+
 
 /* ==========================================
-   08. TEMPLATE 01
+   09. TEMPLATE 01
    Classic Academic
 ========================================== */
 
-.t1 {
+.page.t1 {
   background: #ffffff;
+}
+
+.page.t1::after {
+  border: 1px solid var(--c);
 }
 
 
 /* ==========================================
-   09. TEMPLATE 02
+   10. TEMPLATE 02
    Modern Minimal
 ========================================== */
 
-.t2::after {
-  display: none;
-}
-
-.t2 {
+.page.t2 {
   padding-left: 92px;
 }
 
-.t2::before {
+.page.t2::after {
+  display: none;
+}
+
+.page.t2::before {
   content: "";
 
   position: absolute;
@@ -297,20 +348,20 @@
 
   width: 3px;
 
-  background: var(--c);
+  background-color: var(--c);
 }
 
-.t2 .logos {
+.page.t2 .logos {
   justify-content: center;
 
   gap: 0;
 }
 
-.t2 .hd {
+.page.t2 .hd {
   text-align: left;
 }
 
-.t2 .doctype {
+.page.t2 .doctype {
   text-align: left;
 
   font-size: 50px;
@@ -318,7 +369,7 @@
   margin: 44px 0 34px;
 }
 
-.t2 .box {
+.page.t2 .box {
   border: 0;
 
   border-top: 2px solid var(--c);
@@ -330,27 +381,27 @@
 
 
 /* ==========================================
-   10. TEMPLATE 03
+   11. TEMPLATE 03
    Navy Blue Professional
 ========================================== */
 
-.t3::after {
-  display: none;
-}
-
-.t3 {
+.page.t3 {
   border-top: 16px solid var(--c);
 
   border-bottom: 5px solid var(--c);
 }
 
-.t3 .logos {
+.page.t3::after {
+  display: none;
+}
+
+.page.t3 .logos {
   justify-content: center;
 
   gap: 34px;
 }
 
-.t3 .doctype {
+.page.t3 .doctype {
   border-top: 1px solid var(--c);
 
   border-bottom: 1px solid var(--c);
@@ -360,7 +411,7 @@
   margin: 44px 0 36px;
 }
 
-.t3 .box {
+.page.t3 .box {
   border: 0;
 
   border-top: 4px solid var(--c);
@@ -370,17 +421,17 @@
 
 
 /* ==========================================
-   11. TEMPLATE 04
+   12. TEMPLATE 04
    Black & White Formal
 ========================================== */
 
-.t4::after {
+.page.t4::after {
   inset: 30px;
 
   border: 4px double var(--c);
 }
 
-.t4 .doctype {
+.page.t4 .doctype {
   border: 1.5px solid var(--c);
 
   padding: 12px;
@@ -394,27 +445,27 @@
   font-size: 38px;
 }
 
-.t4 .box {
+.page.t4 .box {
   border-width: 2px;
 }
 
 
 /* ==========================================
-   12. TEMPLATE 05
+   13. TEMPLATE 05
    Royal Blue Academic
 ========================================== */
 
-.t5::after {
+.page.t5::after {
   display: none;
 }
 
-.t5 .hd {
+.page.t5 .hd {
   border-bottom: 3px solid var(--c);
 
   padding-bottom: 18px;
 }
 
-.t5 .doctype {
+.page.t5 .doctype {
   text-align: left;
 
   border-left: 7px solid var(--c);
@@ -426,7 +477,7 @@
   margin: 40px 0 32px;
 }
 
-.t5 .box {
+.page.t5 .box {
   border: 1.5px solid var(--c);
 
   border-top-width: 6px;
@@ -434,7 +485,7 @@
 
 
 /* ==========================================
-   13. BENGALI COVER PAGE
+   14. BENGALI COVER PAGE
 ========================================== */
 
 .page.lang-bn,
@@ -540,7 +591,7 @@
 
   padding: 18px 14px;
 
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 
   word-break: normal;
 }
@@ -576,7 +627,7 @@
 
 
 /* ==========================================
-   14. BENGALI TEMPLATE ADJUSTMENTS
+   15. BENGALI TEMPLATE ADJUSTMENTS
 ========================================== */
 
 
@@ -638,7 +689,7 @@
 
 
 /* ==========================================
-   15. BENGALI DENSE MODE
+   16. BENGALI DENSE MODE
 ========================================== */
 
 .page.lang-bn.dense .box {
@@ -673,7 +724,62 @@
 
 
 /* ==========================================
-   16. PRINT SETTINGS
+   17. FINAL COLOR THEME RULES
+========================================== */
+
+/* Keep paper background white */
+
+#page.page {
+  background-color: #ffffff;
+}
+
+
+/* Apply selected theme to academic headings */
+
+.page .dept,
+.page .uni,
+.page .doctype,
+.page .bh,
+.page .fields b {
+  color: var(--c) !important;
+}
+
+
+/* Apply selected theme to existing borders */
+
+.page::after,
+.page .box,
+.page .doctype,
+.page .ps + .ps {
+  border-color: var(--c) !important;
+}
+
+
+/* Template 02 vertical design line */
+
+.page.t2::before {
+  background-color: var(--c) !important;
+}
+
+
+/* Template 03 top and bottom borders */
+
+.page.t3 {
+  border-top-color: var(--c) !important;
+
+  border-bottom-color: var(--c) !important;
+}
+
+
+/* Template 05 university header border */
+
+.page.t5 .hd {
+  border-bottom-color: var(--c) !important;
+}
+
+
+/* ==========================================
+   18. PRINT SETTINGS
 ========================================== */
 
 @media print {
@@ -743,44 +849,4 @@
     overflow: visible !important;
   }
 
-}
-
-/* =========================================
-   DYNAMIC COVER PAGE COLOR THEME
-========================================= */
-
-.page {
-  --c: #000000;
-  background-color: #ffffff;
-  color: #000000;
-}
-
-/* Academic headings */
-
-.page .dept,
-.page .uni,
-.page .doctype,
-.page .bh {
-  color: var(--c) !important;
-}
-
-/* Cover page borders */
-
-.page,
-.page::before,
-.page::after,
-.page .doctype,
-.page .box,
-.page .bh {
-  border-color: var(--c) !important;
-}
-
-/* Template-specific theme colors */
-
-.page.t1,
-.page.t2,
-.page.t3,
-.page.t4,
-.page.t5 {
-  border-color: var(--c) !important;
 }
