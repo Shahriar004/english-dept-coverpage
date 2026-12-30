@@ -1,6 +1,8 @@
 /* ==========================================
    BAUST ENGLISH COVER PAGE GENERATOR
-   Bengali & English Academic Cover Pages
+   Bilingual Academic Cover Pages
+   Version: 14
+   Group Presentation Support
 ========================================== */
 
 
@@ -724,8 +726,321 @@
 
 
 /* ==========================================
-   17. FINAL COLOR THEME RULES
+   17. GROUP PRESENTATION LAYOUT
+   Presentation Report Only
 ========================================== */
+
+
+/* Presentation submission section */
+
+.page .presentation-boxes {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.15fr)
+    minmax(0, 0.85fr);
+
+  gap: 24px;
+
+  margin-top: auto;
+
+  align-items: stretch;
+}
+
+
+/* Submitted By container */
+
+.page .presentation-submitted-by {
+  min-width: 0;
+
+  display: flex;
+
+  flex-direction: column;
+}
+
+
+/* Presentation information box */
+
+.page .presentation-box {
+  padding: 12px;
+
+  min-width: 0;
+
+  min-height: 250px;
+
+  background: #ffffff;
+}
+
+
+/* Student table container */
+
+.page .presentation-students {
+  width: 100%;
+
+  min-width: 0;
+
+  margin: 0;
+
+  padding: 0;
+}
+
+
+/* ==========================================
+   18. PRESENTATION STUDENT TABLE
+========================================== */
+
+.page .presentation-table {
+  width: 100%;
+
+  max-width: 100%;
+
+  border-collapse: collapse;
+
+  border-spacing: 0;
+
+  table-layout: fixed;
+
+  border: 1px solid var(--c);
+
+  background: #ffffff;
+
+  color: #111111;
+
+  font-family: inherit;
+
+  font-size: 16px;
+
+  line-height: 1.4;
+
+  margin: 0;
+}
+
+
+/* Student Name column */
+
+.page .presentation-table th:first-child,
+.page .presentation-table td:first-child {
+  width: 60%;
+}
+
+
+/* Student ID column */
+
+.page .presentation-table th:last-child,
+.page .presentation-table td:last-child {
+  width: 40%;
+}
+
+
+/* Table heading */
+
+.page .presentation-table th {
+  padding: 11px 8px;
+
+  border: 1px solid var(--c);
+
+  background-color: #f1f5f9;
+
+  color: var(--c);
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  text-align: center;
+
+  vertical-align: middle;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* Table body */
+
+.page .presentation-table td {
+  padding: 12px 8px;
+
+  border: 1px solid var(--c);
+
+  background: #ffffff;
+
+  color: #111111;
+
+  font-weight: 400;
+
+  text-align: left;
+
+  vertical-align: middle;
+
+  overflow-wrap: anywhere;
+
+  word-break: normal;
+}
+
+
+/* Student Name */
+
+.page .presentation-table .student-name {
+  font-weight: 500;
+
+  text-align: left;
+
+  white-space: normal;
+}
+
+
+/* Student ID */
+
+.page .presentation-table .student-id {
+  font-weight: 500;
+
+  text-align: center;
+
+  white-space: normal;
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* Avoid splitting individual table rows */
+
+.page .presentation-table tr {
+  break-inside: avoid;
+
+  page-break-inside: avoid;
+}
+
+
+/* ==========================================
+   19. PRESENTATION DENSE MODE
+   Multiple Student Entries
+========================================== */
+
+.page.dense .presentation-table {
+  font-size: 15px;
+
+  line-height: 1.35;
+}
+
+.page.dense .presentation-table th {
+  font-size: 14px;
+
+  padding: 9px 6px;
+}
+
+.page.dense .presentation-table td {
+  padding: 10px 6px;
+}
+
+
+/* ==========================================
+   20. BENGALI PRESENTATION TABLE
+========================================== */
+
+.page.lang-bn .presentation-table,
+.page[lang="bn"] .presentation-table {
+  font-family:
+    "Noto Serif Bengali",
+    "Nirmala UI",
+    "SolaimanLipi",
+    "Kalpurush",
+    serif;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+
+  letter-spacing: normal;
+}
+
+.page.lang-bn .presentation-table th,
+.page[lang="bn"] .presentation-table th {
+  font-size: 14px;
+
+  font-weight: 700;
+
+  padding: 10px 6px;
+}
+
+.page.lang-bn .presentation-table td,
+.page[lang="bn"] .presentation-table td {
+  font-size: 14px;
+
+  padding: 10px 6px;
+
+  line-height: 1.6;
+}
+
+.page.lang-bn.dense .presentation-table th {
+  font-size: 13px;
+
+  padding: 8px 5px;
+}
+
+.page.lang-bn.dense .presentation-table td {
+  font-size: 13px;
+
+  padding: 8px 5px;
+}
+
+
+/* ==========================================
+   21. PRESENTATION TEMPLATE COMPATIBILITY
+========================================== */
+
+
+/* Template 01 */
+
+.page.t1 .presentation-box {
+  padding: 12px;
+}
+
+
+/* Template 02 */
+
+.page.t2 .presentation-box,
+.page.lang-bn.t2 .presentation-box {
+  padding: 14px 0 0;
+
+  border: 0;
+
+  border-top: 2px solid var(--c);
+}
+
+
+/* Template 03 */
+
+.page.t3 .presentation-box {
+  padding: 12px 0 0;
+
+  border: 0;
+
+  border-top: 4px solid var(--c);
+}
+
+
+/* Template 04 */
+
+.page.t4 .presentation-box {
+  padding: 12px;
+
+  border-width: 2px;
+}
+
+
+/* Template 05 */
+
+.page.t5 .presentation-box {
+  padding: 12px;
+
+  border-top-width: 6px;
+}
+
+
+/* ==========================================
+   22. FINAL COLOR THEME RULES
+========================================== */
+
 
 /* Keep paper background white */
 
@@ -740,7 +1055,8 @@
 .page .uni,
 .page .doctype,
 .page .bh,
-.page .fields b {
+.page .fields b,
+.page .presentation-table th {
   color: var(--c) !important;
 }
 
@@ -750,7 +1066,10 @@
 .page::after,
 .page .box,
 .page .doctype,
-.page .ps + .ps {
+.page .ps + .ps,
+.page .presentation-table,
+.page .presentation-table th,
+.page .presentation-table td {
   border-color: var(--c) !important;
 }
 
@@ -779,7 +1098,7 @@
 
 
 /* ==========================================
-   18. PRINT SETTINGS
+   23. PRINT SETTINGS
 ========================================== */
 
 @media print {
@@ -849,4 +1168,24 @@
     overflow: visible !important;
   }
 
+  .page .presentation-table,
+  .page .presentation-table th,
+  .page .presentation-table td {
+
+    print-color-adjust: exact;
+
+    -webkit-print-color-adjust: exact;
+  }
+
+  .page .presentation-table tr {
+    break-inside: avoid;
+
+    page-break-inside: avoid;
+  }
+
 }
+
+
+/* ==========================================
+   END OF COVER PAGE STYLESHEET
+========================================== */
