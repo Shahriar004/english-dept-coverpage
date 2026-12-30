@@ -6,14 +6,13 @@ const FIXED = {
   deptBn: 'ইংরেজি বিভাগ'
 };
 
-const THEMES = {
+ const THEMES = {
   bw: '#000000',
   navy: '#0b2447',
   royal: '#1d4ed8',
   grey: '#555555',
   charcoal: '#333333'
 };
-
 
 // HTML escaping
 
