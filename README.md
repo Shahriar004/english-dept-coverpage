@@ -124,8 +124,8 @@ repository a star and sharing it with fellow students.
 
 **Designed for Students. Built for Academic Excellence.**
 
-Made for the **Shahriar Islam Santo**
-
+Made for the 
+**Shahriar Islam Santo**
 **S M Shahriar Saikat Himel**.
 
 </div>
