@@ -1,0 +1,1327 @@
+/* ==================================================
+   BAUST ENGLISH COVER PAGE GENERATOR
+   Professional Academic Theme
+   Deep Slate & Professional Teal
+================================================== */
+
+
+/* ==================================================
+   01. GLOBAL COLOR SYSTEM
+================================================== */
+
+:root {
+  --navy: #1e293b;
+  --accent: #0f766e;
+  --ink: #1e293b;
+  --line: #cbd5e1;
+  --muted: #64748b;
+  --bg: #f1f5f9;
+  --r: 12px;
+
+  --header: #1e293b;
+  --footer: #0f172a;
+
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --primary-light: #f0fdfa;
+
+  --teal: #14b8a6;
+  --surface: #ffffff;
+  --danger: #b42318;
+
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, .05);
+  --shadow-md: 0 6px 24px rgba(15, 23, 42, .07);
+
+  --font-en: "Segoe UI", Arial, "Noto Sans Bengali", sans-serif;
+
+  --font-bn: "Noto Sans Bengali", "Nirmala UI",
+             "SolaimanLipi", sans-serif;
+}
+
+
+/* ==================================================
+   02. GLOBAL RESET
+================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+
+  background: var(--bg);
+  color: var(--ink);
+
+  font-family: var(--font-en);
+  font-size: 15px;
+  line-height: 1.6;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+html[lang="bn"] body {
+  font-family: var(--font-bn);
+  line-height: 1.7;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+img {
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+
+/* ==================================================
+   03. WEBSITE HEADER
+================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+  padding: 14px 32px;
+
+  background: var(--header);
+  color: #ffffff;
+
+  border-bottom: 3px solid var(--teal);
+
+  box-shadow: 0 4px 16px rgba(15, 23, 42, .12);
+}
+
+
+/* Department Branding */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-width: 0;
+}
+
+.hlogo {
+  display: block;
+
+  width: 58px;
+  height: 58px;
+
+  flex-shrink: 0;
+
+  object-fit: contain;
+
+  background: #ffffff;
+
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+.brand-text strong {
+  color: #ffffff;
+
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.brand-text span {
+  color: #cbd5e1;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+
+/* ==================================================
+   04. NAVIGATION
+================================================== */
+
+.nav {
+  display: flex;
+  align-items: center;
+
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.nav a,
+.nav .linkbtn {
+  display: inline-flex;
+  align-items: center;
+
+  color: #f8fafc;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: color .2s ease;
+}
+
+.nav a:hover,
+.nav .linkbtn:hover {
+  color: #5eead4;
+}
+
+.linkbtn {
+  padding: 0;
+
+  background: transparent;
+  border: 0;
+
+  color: inherit;
+  font: inherit;
+
+  cursor: pointer;
+}
+
+
+/* ==================================================
+   05. LANGUAGE SWITCHER
+================================================== */
+
+.langsw {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 3px;
+  gap: 3px;
+
+  border: 1px solid #475569;
+  border-radius: 8px;
+
+  background: #0f172a;
+}
+
+.langsw button {
+  padding: 7px 13px;
+
+  border: 0;
+  border-radius: 5px;
+
+  background: transparent;
+  color: #cbd5e1;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition: background .2s, color .2s;
+}
+
+.langsw button.on {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.langsw button:not(.on):hover {
+  background: #334155;
+  color: #ffffff;
+}
+
+.langsw button[lang="bn"] {
+  font-family: var(--font-bn);
+}
+
+
+/* ==================================================
+   06. HERO SECTION
+================================================== */
+
+.hero {
+  padding: 48px 20px 42px;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f0fdfa 100%
+  );
+
+  border-bottom: 1px solid var(--line);
+
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 0 0 14px;
+
+  color: var(--navy);
+
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.hero h1::after {
+  content: "";
+
+  display: block;
+
+  width: 64px;
+  height: 4px;
+
+  margin: 16px auto 0;
+
+  background: var(--teal);
+
+  border-radius: 10px;
+}
+
+.hero p {
+  max-width: 700px;
+
+  margin: 0 auto 22px;
+
+  color: var(--muted);
+
+  font-size: 16px;
+}
+
+.hero .btn {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.hero .btn:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+
+/* ==================================================
+   07. MAIN CONTAINER
+================================================== */
+
+.shell {
+  width: 100%;
+  max-width: 1280px;
+
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.workspace {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  align-items: start;
+
+  gap: 28px;
+
+  padding-top: 32px;
+  padding-bottom: 36px;
+}
+
+.left {
+  min-width: 0;
+}
+
+
+/* ==================================================
+   08. PROGRESS BAR
+================================================== */
+
+.progress-wrap {
+  padding: 20px;
+
+  margin-bottom: 20px;
+
+  background: var(--surface);
+
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+
+  box-shadow: var(--shadow-sm);
+}
+
+.progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 12px;
+
+  color: var(--muted);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.progress-top b {
+  color: var(--primary);
+
+  font-size: 15px;
+}
+
+.bar {
+  height: 8px;
+
+  margin-bottom: 18px;
+
+  overflow: hidden;
+
+  background: #e2e8f0;
+
+  border-radius: 10px;
+}
+
+.bar i {
+  display: block;
+
+  width: 0;
+  height: 100%;
+
+  background: var(--primary);
+
+  border-radius: 10px;
+
+  transition: width .3s ease;
+}
+
+
+/* ==================================================
+   09. STEP NAVIGATION
+================================================== */
+
+.steps {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 8px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.steps li {
+  min-width: 0;
+}
+
+.steps button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 4px;
+
+  width: 100%;
+  min-height: 66px;
+
+  padding: 10px 5px;
+
+  background: #ffffff;
+  color: var(--muted);
+
+  border: 1px solid var(--line);
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  transition: .2s ease;
+}
+
+.steps button em {
+  font-style: normal;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.steps .active button {
+  background: var(--primary);
+
+  border-color: var(--primary);
+
+  color: #ffffff;
+}
+
+.steps .done button {
+  background: #f0fdfa;
+
+  border-color: #99f6e4;
+
+  color: #0f766e;
+}
+
+.steps button:not(:disabled):hover {
+  border-color: var(--teal);
+}
+
+.steps button:disabled {
+  opacity: .65;
+}
+
+
+/* ==================================================
+   10. FORM CARDS
+================================================== */
+
+.card {
+  padding: 24px;
+
+  background: var(--surface);
+
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+
+  box-shadow: var(--shadow-md);
+}
+
+.card h2 {
+  margin: 0 0 22px;
+
+  padding-bottom: 14px;
+
+  color: var(--navy);
+
+  border-bottom: 1px solid #e2e8f0;
+
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.card h3 {
+  color: var(--navy);
+}
+
+.hint {
+  margin: 16px 0 0;
+
+  color: var(--muted);
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+
+/* ==================================================
+   11. GENERAL BUTTONS
+================================================== */
+
+.btn {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 42px;
+
+  padding: 10px 18px;
+
+  background: #ffffff;
+
+  color: var(--navy);
+
+  border: 1px solid var(--line);
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  transition:
+    background .2s ease,
+    border-color .2s ease,
+    color .2s ease;
+}
+
+.btn:hover {
+  background: #f8fafc;
+
+  border-color: #94a3b8;
+}
+
+.btn:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+
+/* Primary Button */
+
+.btn.primary {
+  background: var(--primary);
+
+  color: #ffffff;
+
+  border-color: var(--primary);
+}
+
+.btn.primary:hover {
+  background: var(--primary-hover);
+
+  border-color: var(--primary-hover);
+}
+
+
+/* Secondary Button */
+
+.btn.ghost {
+  background: #f0fdfa;
+
+  color: var(--primary);
+
+  border-color: #99f6e4;
+}
+
+.btn.ghost:hover {
+  background: #ccfbf1;
+
+  border-color: var(--teal);
+}
+
+
+/* Reset Button */
+
+.btn.danger {
+  background: #ffffff;
+
+  color: var(--danger);
+
+  border-color: #fecaca;
+}
+
+.btn.danger:hover {
+  background: #fef2f2;
+
+  border-color: #fca5a5;
+}
+
+
+/* ==================================================
+   12. FORM NAVIGATION
+================================================== */
+
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 18px;
+}
+
+#nextBtn {
+  min-width: 100px;
+}
+
+#backBtn {
+  min-width: 85px;
+}
+
+#resetBtn {
+  margin-left: auto;
+}
+
+
+/* ==================================================
+   13. DOWNLOAD BUTTONS
+================================================== */
+
+#dlPdf {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+
+#dlPdf:hover {
+  background: #115e59;
+  border-color: #115e59;
+}
+
+#dlPng {
+  background: #334155;
+  border-color: #334155;
+  color: #ffffff;
+}
+
+#dlPng:hover {
+  background: #1e293b;
+  border-color: #1e293b;
+}
+
+#dlDocx {
+  background: #ffffff;
+  border-color: #0f766e;
+  color: #0f766e;
+}
+
+#dlDocx:hover {
+  background: #f0fdfa;
+}
+
+
+/* ==================================================
+   14. LIVE PREVIEW CONTAINER
+================================================== */
+
+.preview-pane {
+  position: sticky;
+
+  top: 110px;
+
+  min-width: 0;
+
+  padding: 16px;
+
+  background: var(--surface);
+
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+
+  box-shadow: var(--shadow-md);
+}
+
+.pv-title {
+  margin-bottom: 14px;
+
+  padding: 2px 0 12px;
+
+  color: var(--navy);
+
+  border-bottom: 1px solid #e2e8f0;
+
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.preview-frame {
+  background: #e2e8f0;
+
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+
+/* ==================================================
+   15. ABOUT SECTION
+================================================== */
+
+.about {
+  padding-top: 10px;
+  padding-bottom: 48px;
+}
+
+.about .card {
+  padding: 28px;
+}
+
+.about h2 {
+  margin-bottom: 18px;
+
+  color: var(--navy);
+
+  font-size: 24px;
+}
+
+.about p {
+  color: #475569;
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.about h3 {
+  margin: 26px 0 16px;
+
+  color: var(--navy);
+
+  font-size: 18px;
+}
+
+
+/* ==================================================
+   16. ACADEMIC SPECIFICATIONS
+================================================== */
+
+.specs {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 14px;
+
+  margin: 0;
+}
+
+.specs > div {
+  padding: 16px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.specs dt {
+  margin-bottom: 6px;
+
+  color: var(--muted);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.specs dd {
+  margin: 0;
+
+  color: var(--navy);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   17. TOAST NOTIFICATION
+================================================== */
+
+.toast {
+  position: fixed;
+
+  right: 24px;
+  bottom: 24px;
+
+  z-index: 1000;
+
+  max-width: min(400px, calc(100vw - 48px));
+
+  padding: 14px 20px;
+
+  background: #1e293b;
+
+  color: #ffffff;
+
+  border-left: 4px solid var(--teal);
+  border-radius: 8px;
+
+  box-shadow: 0 8px 30px rgba(15, 23, 42, .20);
+
+  font-size: 14px;
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  transform: translateY(12px);
+
+  transition:
+    opacity .25s ease,
+    transform .25s ease,
+    visibility .25s;
+
+  pointer-events: none;
+}
+
+.toast.show {
+  opacity: 1;
+
+  visibility: visible;
+
+  transform: translateY(0);
+}
+
+
+/* ==================================================
+   18. HELP DIALOG
+================================================== */
+
+dialog {
+  width: calc(100% - 32px);
+
+  max-width: 520px;
+  max-height: 85vh;
+
+  padding: 28px;
+
+  overflow: auto;
+
+  background: #ffffff;
+  color: var(--ink);
+
+  border: 1px solid var(--line);
+  border-radius: 14px;
+
+  box-shadow: 0 20px 60px rgba(15, 23, 42, .25);
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, .65);
+}
+
+dialog h3 {
+  margin: 0 0 16px;
+
+  color: var(--navy);
+
+  font-size: 22px;
+}
+
+dialog h4 {
+  color: var(--navy);
+}
+
+dialog p {
+  color: #475569;
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+dialog ul {
+  padding-left: 20px;
+}
+
+dialog li {
+  margin-bottom: 10px;
+
+  overflow-wrap: anywhere;
+}
+
+#helpClose {
+  margin-top: 12px;
+}
+
+
+/* ==================================================
+   19. WEBSITE FOOTER
+================================================== */
+
+.sf {
+  background: var(--footer);
+
+  color: #cbd5e1;
+
+  border-top: 3px solid var(--teal);
+}
+
+.sf-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 32px;
+
+  width: 100%;
+  max-width: 1280px;
+
+  margin: 0 auto;
+  padding: 38px 24px;
+}
+
+.sf-col {
+  min-width: 0;
+}
+
+.sf h4 {
+  margin: 0 0 12px;
+
+  color: #5eead4;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sf p {
+  margin: 7px 0;
+
+  color: #cbd5e1;
+
+  font-size: 13px;
+  line-height: 1.8;
+
+  overflow-wrap: anywhere;
+}
+
+.sf p + h4 {
+  margin-top: 20px;
+}
+
+.sf a,
+.sf .linkbtn {
+  color: #e2e8f0;
+
+  font-size: 13px;
+}
+
+.sf a:hover,
+.sf .linkbtn:hover {
+  color: #5eead4;
+}
+
+.sf b {
+  color: #f8fafc;
+}
+
+.soc {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.soc svg {
+  flex-shrink: 0;
+
+  color: #5eead4;
+}
+
+#stats {
+  margin-top: 16px;
+
+  color: #94a3b8;
+
+  font-size: 12px;
+}
+
+
+/* Copyright Bar */
+
+.sf-bar {
+  padding: 16px 20px;
+
+  background: #0b1220;
+
+  color: #94a3b8;
+
+  border-top: 1px solid #1e293b;
+
+  font-size: 12px;
+
+  text-align: center;
+}
+
+
+/* Legacy Footer Support */
+
+.foot {
+  padding: 20px;
+
+  background: var(--footer);
+
+  color: #cbd5e1;
+
+  text-align: center;
+}
+
+.foot a,
+.foot .linkbtn {
+  color: #5eead4;
+}
+
+
+/* ==================================================
+   20. BENGALI WEBSITE SUPPORT
+================================================== */
+
+html[lang="bn"] .brand-text strong,
+html[lang="bn"] .hero h1,
+html[lang="bn"] .card h2,
+html[lang="bn"] .sf h4 {
+  letter-spacing: normal;
+}
+
+html[lang="bn"] .btn,
+html[lang="bn"] .nav,
+html[lang="bn"] .steps button {
+  font-family: var(--font-bn);
+}
+
+html[lang="bn"] .steps button {
+  line-height: 1.6;
+}
+
+
+/* ==================================================
+   21. TABLET RESPONSIVE
+================================================== */
+
+@media (max-width: 1100px) {
+
+  .workspace {
+    gap: 20px;
+  }
+
+  .shell {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .site-header {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .nav {
+    gap: 14px;
+  }
+
+}
+
+
+/* ==================================================
+   22. SINGLE COLUMN LAYOUT
+================================================== */
+
+@media (max-width: 980px) {
+
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .preview-pane {
+    position: static;
+  }
+
+  .specs {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+/* ==================================================
+   23. MOBILE RESPONSIVE
+================================================== */
+
+@media (max-width: 760px) {
+
+  .site-header {
+    position: static;
+
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 14px;
+
+    padding: 14px 16px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .hlogo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .brand-text strong {
+    font-size: 15px;
+  }
+
+  .brand-text span {
+    font-size: 11px;
+  }
+
+  .nav {
+    align-self: stretch;
+
+    justify-content: space-between;
+
+    margin-top: 0;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+  }
+
+  .hero {
+    padding: 30px 16px;
+  }
+
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .shell {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .workspace {
+    padding-top: 20px;
+    padding-bottom: 24px;
+
+    gap: 20px;
+  }
+
+  .progress-wrap {
+    padding: 14px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .card h2 {
+    font-size: 18px;
+  }
+
+  .steps {
+    gap: 5px;
+  }
+
+  .steps button {
+    min-height: 58px;
+
+    font-size: 11px;
+  }
+
+  .preview-pane {
+    padding: 10px;
+  }
+
+  .about .card {
+    padding: 18px;
+  }
+
+  .sf-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 24px;
+
+    padding: 28px 18px;
+  }
+
+}
+
+
+/* ==================================================
+   24. SMALL MOBILE
+================================================== */
+
+@media (max-width: 480px) {
+
+  .hero h1 {
+    font-size: 23px;
+  }
+
+  .specs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nav-row {
+    gap: 7px;
+  }
+
+  .nav-row .btn {
+    padding: 9px 12px;
+
+    font-size: 12px;
+  }
+
+  #backBtn,
+  #nextBtn {
+    min-width: 70px;
+  }
+
+  .toast {
+    right: 12px;
+    bottom: 12px;
+
+    max-width: calc(100vw - 24px);
+  }
+
+}
+
+
+/* ==================================================
+   25. REDUCED MOTION ACCESSIBILITY
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn,
+  .steps button,
+  .langsw button,
+  .bar i,
+  .toast {
+    transition: none;
+  }
+
+}
+
+
+/* ==================================================
+   END OF STYLE.CSS
+================================================== */

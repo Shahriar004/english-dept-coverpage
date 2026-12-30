@@ -1,0 +1,428 @@
+/* ==========================================
+   BAUST ENGLISH COVER PAGE GENERATOR
+   Form and Preview Styles
+========================================== */
+
+/* Hidden Elements */
+
+[hidden] {
+  display: none !important;
+}
+
+
+/* ==========================================
+   01. FORM GRID
+========================================== */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+
+/* ==========================================
+   02. FORM LABELS
+========================================== */
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  font-size: .88rem;
+  font-weight: 600;
+
+  color: #2b3442;
+
+  min-width: 0;
+}
+
+
+/* ==========================================
+   03. INPUT, SELECT AND TEXTAREA
+========================================== */
+
+input,
+select,
+textarea {
+  font: inherit;
+
+  font-weight: 400;
+
+  padding: 10px 12px;
+
+  border: 1px solid #b9c2d0;
+  border-radius: 6px;
+
+  background: #ffffff;
+  color: var(--ink);
+
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+
+  transition:
+    border-color .2s ease,
+    box-shadow .2s ease;
+}
+
+input,
+select,
+textarea {
+  font-family:
+    inherit;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #8792a2;
+}
+
+input[readonly] {
+  background: #f1f3f7;
+  color: #44505f;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+
+  border-color: var(--navy, #0b2447);
+
+  box-shadow:
+    0 0 0 3px rgba(11, 36, 71, .10);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  background: #f1f3f7;
+
+  cursor: not-allowed;
+
+  opacity: .75;
+}
+
+
+/* ==========================================
+   04. BENGALI FORM SUPPORT
+========================================== */
+
+html[lang="bn"] label,
+html[lang="bn"] input,
+html[lang="bn"] select,
+html[lang="bn"] textarea,
+html[lang="bn"] .entry-head,
+html[lang="bn"] .entry-head button,
+html[lang="bn"] .msg {
+
+  font-family:
+    "Noto Sans Bengali",
+    "Nirmala UI",
+    sans-serif;
+
+  line-height: 1.6;
+}
+
+html[lang="en"] input,
+html[lang="en"] select,
+html[lang="en"] textarea {
+
+  font-family:
+    inherit;
+}
+
+input[lang="bn"],
+textarea[lang="bn"],
+select[lang="bn"],
+option[lang="bn"] {
+
+  font-family:
+    "Noto Sans Bengali",
+    "Nirmala UI",
+    sans-serif;
+}
+
+#coverLangSel {
+  font-family:
+    Arial,
+    "Noto Sans Bengali",
+    "Nirmala UI",
+    sans-serif;
+}
+
+
+/* ==========================================
+   05. VALIDATION AND ERROR MESSAGE
+========================================== */
+
+.invalid {
+  border-color: #b42318 !important;
+
+  background: #fff6f5;
+}
+
+.invalid:focus {
+  box-shadow:
+    0 0 0 3px rgba(180, 35, 24, .10);
+}
+
+.msg {
+  color: #b42318;
+
+  font-size: .78rem;
+  font-weight: 500;
+
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   06. LOGO BOX
+========================================== */
+
+.logo-box {
+  border: 1px dashed #b9c2d0;
+  border-radius: var(--r);
+
+  padding: 12px;
+
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  min-height: 120px;
+
+  color: var(--muted);
+
+  font-size: .85rem;
+}
+
+.logo-box img {
+  max-height: 90px;
+  max-width: 100%;
+
+  object-fit: contain;
+}
+
+
+/* ==========================================
+   07. TEACHER AND STUDENT ENTRY
+========================================== */
+
+.entry {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+
+  padding: 16px;
+
+  margin-bottom: 12px;
+
+  background: #fafbfd;
+}
+
+.entry-head {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 10px;
+
+  font-weight: 700;
+
+  color: var(--navy);
+}
+
+.entry-head button {
+  border: 0;
+
+  background: none;
+
+  color: #9b2c2c;
+
+  cursor: pointer;
+
+  font: inherit;
+  font-size: .85rem;
+
+  padding: 4px 6px;
+
+  border-radius: 4px;
+
+  transition: background .2s ease;
+}
+
+.entry-head button:hover {
+  background: #fff0f0;
+}
+
+.entry-head button:focus-visible {
+  outline: 2px solid #9b2c2c;
+  outline-offset: 2px;
+}
+
+
+/* ==========================================
+   08. DESIGN TOOLBAR
+========================================== */
+
+.toolbar {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 14px;
+
+  margin-bottom: 16px;
+}
+
+/* Cover page language selector */
+
+.toolbar > label:last-child {
+  grid-column: 1 / -1;
+}
+
+#coverLangSel {
+  cursor: pointer;
+}
+
+#tplSel,
+#themeSel {
+  cursor: pointer;
+}
+
+
+/* ==========================================
+   09. LIVE PREVIEW FRAME
+========================================== */
+
+.preview-frame {
+  background: #e9edf3;
+
+  border-radius: var(--r);
+
+  padding: 16px;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+
+  min-width: 0;
+}
+
+.scaler {
+  transform-origin: top left;
+}
+
+
+/* ==========================================
+   10. DOWNLOAD BUTTONS
+========================================== */
+
+.actions {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 16px;
+}
+
+.actions button {
+  flex: 1 1 auto;
+}
+
+
+/* ==========================================
+   11. CHECKBOX
+========================================== */
+
+.chk {
+  flex-direction: row;
+
+  align-items: center;
+
+  gap: 8px;
+
+  font-weight: 400;
+}
+
+.chk input {
+  width: auto;
+
+  flex-shrink: 0;
+
+  accent-color: var(--navy, #0b2447);
+}
+
+
+/* ==========================================
+   12. MOBILE FORM SUPPORT
+========================================== */
+
+@media (max-width: 600px) {
+
+  .grid {
+    grid-template-columns: 1fr;
+
+    gap: 12px;
+  }
+
+  .toolbar {
+    grid-template-columns: 1fr;
+
+    gap: 12px;
+  }
+
+  .entry {
+    padding: 12px;
+  }
+
+  .entry-head {
+    flex-wrap: wrap;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  .preview-frame {
+    padding: 10px;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+
+  .actions button {
+    flex: 1 1 100%;
+  }
+
+}
