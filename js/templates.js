@@ -10,17 +10,11 @@
 ========================================== */
 
 const FIXED = {
-
-  uni: 'Bangladesh Army University of Science and Technology (BAUST), Saidpur',
-
+  uni: 'Bangladesh Army University of Science and Technology (BAUST)',
   dept: 'Department of English',
-
-  uniBn: 'বাংলাদেশ আর্মি ইউনিভার্সিটি অব সায়েন্স অ্যান্ড টেকনোলজি (বিএইউএসটি), সৈয়দপুর',
-
+  uniBn: 'বাংলাদেশ আর্মি ইউনিভার্সিটি অব সায়েন্স অ্যান্ড টেকনোলজি (বিএইউএসটি)',
   deptBn: 'ইংরেজি বিভাগ'
-
 };
-
 
 /* ==========================================
    02. COLOR THEMES
