@@ -84,8 +84,6 @@ Saidpur, Nilphamari, Bangladesh.
 
 **Shahriar Islam Santo**
 
-**S M Shahriar Saikat Himel**
-
 Developed as a student-led initiative to simplify academic
 document preparation and improve the student experience.
 
@@ -123,9 +121,5 @@ repository a star and sharing it with fellow students.
 <div align="center">
 
 **Designed for Students. Built for Academic Excellence.**
-
-Made for the 
-**Shahriar Islam Santo**
-**S M Shahriar Saikat Himel**.
 
 </div>
