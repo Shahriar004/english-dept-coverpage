@@ -1189,3 +1189,34 @@
 /* ==========================================
    END OF COVER PAGE STYLESHEET
 ========================================== */
+/* ==========================================
+   UNIVERSITY & DEPARTMENT FONT SIZE UPDATE
+========================================== */
+
+/* English Cover Page */
+
+.page .dept {
+  font-size: 26px !important;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.page .uni {
+  font-size: 22px !important;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Bengali Cover Page */
+
+.page.lang-bn .dept {
+  font-size: 28px !important;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.page.lang-bn .uni {
+  font-size: 24px !important;
+  font-weight: 700;
+  line-height: 1.5;
+}
